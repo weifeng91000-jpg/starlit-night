@@ -1,0 +1,26 @@
+; 星港长夜 · 运行主场景即可试打，Web 版由项目外的 index.html 提供界面与存档。
+config_version=5
+
+[application]
+config/name="绯色后宫 · 星夜契约 ｜ 星港长夜 · Godot"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+run/main_scene="res://starport.tscn"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.04,0.05,0.13,0)
+run/max_fps=60
+
+[display]
+window/size/viewport_width=1100
+window/size/viewport_height=670
+window/per_pixel_transparency/allowed=true
+window/stretch/mode="disabled"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.0,0.0,0.0,0.0)
+viewport/transparent_background=true
+textures/default_filters/use_nearest_mipmap_filter=false
+
+[audio]
+driver/enable_input=false

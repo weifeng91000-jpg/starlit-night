@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>远征 · 手牌版式检验</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="frontier.css">
+<link rel="stylesheet" href="energy.css"><link rel="stylesheet" href="cardface.css"><link rel="stylesheet" href="legends.css"><link rel="stylesheet" href="bestiary.css">
+<link rel="stylesheet" href="puzzles.css"><link rel="stylesheet" href="debrief.css">
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="chronicle.css">
+<link rel="stylesheet" href="islands.css">
+<link rel="stylesheet" href="lanterns.css">
+<link rel="stylesheet" href="duels.css">
+<link rel="stylesheet" href="auction.css">
+<link rel="stylesheet" href="quay.css">
+<link rel="stylesheet" href="chorus.css">
+<link rel="stylesheet" href="compare.css">
+<link rel="stylesheet" href="flourish.css">
+<link rel="stylesheet" href="travel.css">
+<link rel="stylesheet" href="whisper.css">
+<link rel="stylesheet" href="council.css">
+</head>
+<body class="mode-frontier"><main id="app"></main><div id="toast" role="status"></div>
+<script src="icons.js"></script>
+<script src="scenes.js"></script>
+<script src="tryst.js"></script>
+<script src="campaign.js"></script>
+<script src="runtime.js"></script>
+<script src="puzzles.js"></script>
+<script src="frontier-art.js"></script>
+<script src="bestiary.js"></script>
+<script src="debrief.js"></script>
+<script src="frontier.js"></script>
+<script>
+'use strict'
+// No storage, debug calls or mutations of game progression. Explicit fixtures
+// show every portrait and tactical print at the same size as in a campaign.
+const params=new URLSearchParams(location.search), root=document.getElementById('app')
+const C=window.Campaign, id=Number(params.get('stage'))||4
+const team=(params.get('team')||'12').split('').map(Number)
+const d=params.get('deck')||'dawn'
+const owned=Object.keys(C.heroes).map(Number), level=()=>params.has('rookie')?1:3
+const st={campaign:{...C.initial(),cleared:30,team,deck:d},pool:{owned,tickets:0},bonds:{},xp:{}}
+const asset=n=>'assets/'+n
+const reset=()=>location.reload(), noop=()=>{}
+const by=id=>C.heroes[id]
+for(const h of team) if(params.has('vow')&&h<4)C.equip(st,h,'vow')
+if (params.has('frame')) {
+  st.campaign.trophies=C.masters.map(s=>s.id)
+  C.wearTrim(st.campaign,+params.get('frame'))
+}
+if (params.has('map'))st.campaign.cleared=Math.max(0,Math.min(30,Number(params.get('map'))||0))
+else if(params.has('learn'))st.campaign.cleared=Math.max(0,id-1)
+if (params.has('pair')) {
+  const duo=C.duets.team(team)
+  if(duo&&C.duets.remember(st,duo,team[0]))C.duets.equip(st,duo)
+}
+// Reproducible watch checkpoints. Remain entirely inside this in-memory fixture.
+if (params.has('map') && ['1','2','3'].includes(params.get('watch'))) {
+  const W=C.watchbook, run=W.begin(st,level,Number(params.get('seed'))||555)
+  for(let n=1;run&&n<+params.get('watch');n++){
+    C.relay.pick(run,1)
+    W.record(st,run)
+    while(run.phase==='play'){
+      C.relay.act(run,C.hint(run.battle))
+      W.record(st,run)
+    }
+    C.relay.next(run)
+    W.record(st,run)
+  }
+}
+// Reach championship fixtures through the same public decisions as a player.
+if(params.has('map')&&params.has('duel')&&st.campaign.cleared>=C.league.unlock){
+  const start=Number(params.get('seed'))||19, captain=Number(params.get('duel'))
+  for(let i=0;i<60&&!st.duels?.spar.includes(captain);i++){
+    const run=C.league.begin(st,captain,'spar',start+i)
+    if(!run)break
+    while(run.battle.phase!=='done'){
+      const next=run.battle.phase==='round'?{type:'next'}:C.hint(run.battle)
+      if(!next||!C.rival.act(run,next).length)throw new Error('牌会测试开局无法继续')
+      C.league.record(st,run)
+    }
+  }
+}
+if(params.has('map')&&params.has('port')){
+  const run=C.harbor.enter(st,Number(params.get('port')),Number(params.get('seed'))||1)
+  if(!run)throw Error('航线未开放')
+  for(const digit of params.get('line')||''){
+    if(!/^[0-7]$/.test(digit)||!run.play(st,Number(digit)%4,Number(digit)>=4?1:0))throw Error('航线指令无法还原')
+  }
+}
+const b=params.has('map')?null:C.challenge(st,id,level,Number(params.get('seed'))||1,params.has('master'))
+// Reach the public third beat via real actions. The tester chooses the last
+// two cards. No enemy hand, draw order or earned result is assigned here.
+if(b&&params.has('endgame')&&params.has('shuffle')&&id===10){
+  for(const key of '63A+4D2a-+3Ed'){
+    const act=key==='+'?{type:'next'}:key==='-'?{type:'pass'}:
+      /[a-f]/.test(key)?{type:'swap',index:'abcdef'.indexOf(key)}:
+      {type:'play',index:'123456ABCDEF'.indexOf(key)%6,boost:/[A-F]/.test(key)}
+    if(!C.act(b,act).length)throw Error('未到达第三拍测试场面')
+  }
+}
+if(b&&!params.has('shuffle')){
+  const a=C.heroCards(team[0],b), second=C.heroCards(team[1],b), tactics=C.deckCards(d,b)
+  const cards=params.has('tactics')?[a[4], ...tactics,second[4]]:[a[0],a[4],second[3],second[4],tactics[1],tactics[3]]
+  const deck=b.player.hand.concat(b.player.pile)
+  b.player.hand=cards.map(c=>c.id)
+  b.player.pile=deck.filter(c=>!b.player.hand.includes(c))
+}
+const stop=Frontier.mount(root,{st,by,img:id=>asset('asset'+id+'.webp'),asset,level,save:noop,win:()=>({xp:0,bond:0}),
+  cutin:id=>Wardrobe.picture(asset,id,params.has('night')?'night':'field','cutin'),
+  tones:['','#eac4ff','#bce8ff','#ffacc5','#ff7755','#ff977c','#bfa0ff','#bcffdb','#ffdc93'],
+  cast:Object.values(C.heroes),home:reset,summon:reset,concert:reset,sfx:noop,toast:noop,audio:()=>false})
+addEventListener('pagehide',()=>stop(),{once:true})
+</script>
+</body></html>
