@@ -1,0 +1,88 @@
+/* Native 960×570 diorama and course use exactly the same local coordinate
+   frame. Do not place interactive nodes on the scaled page background. */
+.ft .ft-map .ft-region {position:relative;isolation:isolate}
+.ft .ft-map .ft-place,.ft .ft-map .ft-chapters {z-index:3}
+.ft .ft-map .ft-chapters {position:relative}
+.ft .ft-map .ft-chart {
+  container:archipelago / size;min-width:0;margin:0;
+  isolation:isolate;pointer-events:none
+}
+.ft-chart::before {
+  content:"";position:absolute;inset:-24% -10%;pointer-events:none;
+  background:radial-gradient(ellipse at 51% 53%,#120d25d6 22%,#0e0a20a8 51%,transparent 74%)
+}
+.ft-isle {
+  position:absolute;width:min(111%,180cqh);aspect-ratio:96/57;
+  left:50%;top:50%;transform:translate(-50%,-50%);isolation:isolate
+}
+.ft-isle>img {
+  position:absolute;display:block;inset:0;z-index:-1;width:100%;height:100%;
+  object-fit:contain;filter:drop-shadow(0 16px 15px #0a071fb8);pointer-events:none
+}
+.ft-isle::after {
+  content:'';z-index:-2;position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 51% 51%,color-mix(in srgb,var(--chapter) 33%,transparent),transparent 67%)
+}
+.ft .ft-isle .ft-course {
+  stroke:#fff4dd;stroke-width:2.2;stroke-dasharray:2 6;
+  filter:drop-shadow(0 1px 1px #150819) drop-shadow(0 1px 2px #190d29)
+}
+.ft-isle .ft-course .ft-lit {stroke:#ffdc85;stroke-width:2.15}
+.ft .ft-map .ft-isle .ft-node {
+  --sz:clamp(39px,min(8.2cqw,13.8cqh),70px);
+  pointer-events:auto;touch-action:manipulation
+}
+.ft .ft-map .ft-isle .ft-chief {--sz:clamp(43px,min(9.3cqw,16.2cqh),78px)}
+.ft .ft-isle .ft-waypoint {inset:6%;box-shadow:inset 0 0 11px #f2b2523c,0 4px 7px #170b20e0,0 0 0 2px #210f25b5}
+.ft .ft-isle .ft-node[aria-pressed=true] .ft-waypoint {
+  background:radial-gradient(circle at 44% 30%,#d45b52,#721632 80%);
+  box-shadow:inset 0 0 11px #fbc2704f,0 0 17px #ffb74ca8,0 0 0 3px #622035
+}
+.ft-isle .ft-node[aria-pressed=true] .ft-waypoint::after {inset:-18%;border-width:1.5px}
+.ft-isle .ft-node[aria-pressed=true]::before {top:-51%;height:26%;width:39%;filter:drop-shadow(0 2px 2px #45122b)}
+.ft-isle .ft-fog .ft-waypoint {background:#1d1529ed}
+.ft-isle .ft-node .ft-callout {top:calc(100% + 5px);gap:2px;line-height:1.3;pointer-events:none}
+.ft-isle .ft-callout b {font:600 clamp(12px,2.1cqw,18px) var(--serif);padding:2px 5px;text-shadow:0 1px 3px black,0 0 5px black,0 0 12px #0c0417,0 3px 2px #220723}
+.ft .ft-isle .ft-callout i {font-size:clamp(12px,2.35cqw,17px);padding:2px 9px;background:#140a1feb}
+.ft .ft-isle .ft-node[aria-pressed=true] i {background:#ffdf98}
+.ft .ft-isle .ft-won:not(.ft-chief,.ft-node[aria-pressed=true]) .ft-waypoint {background:#422336e8}
+.ft .ft-isle .ft-waypoint svg {width:55%;height:55%}
+.ft .ft-isle .ft-fog:not(.ft-chief) .ft-waypoint svg {width:49%;height:49%}
+.ft .ft-label .ft-anchor {letter-spacing:.03em;font-size:.97em;color:var(--soft)}
+@container archipelago (max-width:552px) or (max-height:275px) {
+  .ft-isle .ft-callout b {display:none}
+  .ft .ft-isle .ft-node .ft-callout {top:calc(100% + 2px)}
+  .ft .ft-isle .ft-callout i {font-size:12px;padding:1px 8px}
+  .ft .ft-isle .ft-waypoint {inset:10%}
+  .ft .ft-map .ft-isle .ft-node {--sz:clamp(41px,11cqw,47px)}
+  .ft .ft-map .ft-isle .ft-chief {--sz:clamp(43px,12.6cqw,50px)}
+}
+@container archipelago (max-height:217px) {
+  .ft-isle {top:45%;width:min(113%,max(300px,185cqh))}
+  .ft .ft-isle .ft-waypoint {inset:12%}
+}
+@container archipelago (max-height:168px) {
+  .ft-isle {width:min(109%,max(278px,184cqh));top:46%}
+  .ft .ft-isle .ft-waypoint {inset:15%}
+}
+@media(max-width:880px) {.ft .ft-label .ft-anchor {display:none}}
+@media (max-width:670px) and (max-height:709px),(min-width:571px) and (max-height:455px) {
+  .ft .ft-map .ft-place {display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse}
+  .ft .ft-map .ft-place h1 {margin:0 auto 0 0;line-height:1.1}
+  .ft .ft-map .ft-where:has(.lt-access) {display:flex;font-size:0;gap:0;letter-spacing:0}
+  .ft .ft-map .ft-where:has(.lt-access)>:is(.ft-glyph,i) {display:none}
+  .ft .ft-map .ft-where .lt-access {min-height:29px;margin:0;font-size:13px}
+}
+@media (max-width:570px) and (max-height:625px) {
+  .ft .ft-map .ft-region {padding-top:0}
+  .ft .ft-map .ft-place {position:absolute;top:2px;left:0;right:0}
+  .ft .ft-map .ft-place h1 {font-size:21px}
+  .ft .ft-map .ft-chart {grid-row:1/3}
+  .ft .ft-map .ft-isle {top:48%}
+  .ft .ft-map .ft-chapters {grid-row:3}
+  .ft .ft-map .ft-chapter {padding-top:5px}
+  .ft .ft-map .ft-chapter small {display:none}
+}
+@media(max-width:380px) and (min-height:626px) {
+  .ft .ft-map .ft-chapter small {font-size:10px;letter-spacing:0}
+}

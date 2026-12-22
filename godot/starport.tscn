@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://starport.gd" id="1_stage"]
+[ext_resource type="Script" path="res://duel.gd" id="2_fx"]
+
+[node name="Starport" type="Node" unique_id=1367579642]
+script = ExtResource("1_stage")
+
+[node name="Duel" type="Node2D" parent="." unique_id=206409754]
+script = ExtResource("2_fx")

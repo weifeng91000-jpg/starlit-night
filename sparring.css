@@ -1,0 +1,99 @@
+/* Two-beat study, using the same card and elemental art as the hand. */
+.ft .ft-sparring{width:min(94vw,680px);background:radial-gradient(ellipse at right top,#61344345,transparent 54%),linear-gradient(130deg,#291d35,#150e23 88%)}
+.ft-sparring .ft-inner{padding:clamp(14px,2vw,25px)}
+.ft-sparring .ft-inner header{margin-bottom:12px}
+.sp-line,.sp-pick>div,.sp-beat,.sp-head,.sp-mine,.sp-opponents,.sp-routes{display:grid;align-items:center;gap:12px}
+.sp-line{grid-template-columns:auto 1fr auto}
+.sp-line>img{width:75px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 3px 10px #b66e5950)}
+.ft .sp-line h3{margin:4px 0 0;font:600 1.4em var(--serif);color:#fff2d3}
+.sp-line>span{text-align:right;font-size:.94em;color:var(--soft)}
+.sp-line>span b{display:block;color:var(--gold);font-variant-numeric:tabular-nums;font-size:1.12em;margin-top:5px}
+.sp-line small,.sp-beat small,.sp-head,.sp-pick small,.sp-opponents small{color:var(--soft);font-size:.9em}
+.sp-mine,.sp-routes,.sp-opponents{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.sp-opponents{position:relative;gap:26px;margin:13px 0 6px}
+.sp-opponents>.i-next{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold)}
+.sp-opponents>div{font-size:.96em;background:linear-gradient(104deg,#d3838b20,#f09c8010);border:1px solid #fbadac36;border-radius:5px 13px;padding:12px;line-height:1.45}
+.sp-opponents>div>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between}
+.sp-opponents>div>span{display:block;font-size:.94em;margin-top:3px}
+.sp-opponents>div>span:last-child{color:#eccdd2}
+.sp-rule{text-align:center;font-size:.92em;color:#ffc0ad;margin-top:8px}
+.sp-content h4{font:600 clamp(16px,1.55vw,21px) var(--serif);margin:18px 0 13px;text-align:center;color:var(--gold)}
+.ft .sp-pick{display:flex;align-items:center;flex-direction:column;gap:8px;justify-content:flex-start;padding:13px 8px 11px;border-radius:4px 14px;text-align:center;color:#fff2dd;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);background:linear-gradient(165deg,color-mix(in srgb,var(--ink) 13%,transparent),#171126 91%);font-size:1em}
+.sp-pick>div{grid-template-columns:auto 1fr;text-align:left;gap:5px}
+.sp-pick>div b{display:block;margin-top:5px;font-size:1.12em;color:var(--ink)}
+.sp-pick>div>.ft-engraving{position:relative;width:58px;aspect-ratio:1;display:block;filter:drop-shadow(0 3px 4px #05051480)}
+.sp-pick>span{display:block;font-size:.93em;color:var(--soft);line-height:1.48}
+.sp-pick>em{font-size:.96em;color:var(--gold);margin-top:auto;padding-top:8px;border-top:1px solid #fce2a02e;width:89%}
+.ft .sp-pick:hover,.ft .sp-pick:focus-visible{border-color:var(--gold);box-shadow:inset 0 0 18px #ffdf8718,0 4px 16px #0b042565}
+.ft .sp-fine,.ft .sp-why{margin:14px 0 10px;font-size:.94em;color:var(--soft)}
+.ft .sp-why{padding:14px 16px;border-inline-start:2px solid var(--gold);background:linear-gradient(90deg,#b671621f,transparent);color:#ffe8d8;font-size:1.02em}
+.sp-why b{color:var(--gold)}
+.sp-routes{margin:14px 0 16px}
+.ft .sp-result{display:flex;align-items:center;gap:8px;justify-content:space-between;color:#fbeed7;background:#1b122a;border:1px solid #c4aac335;border-radius:6px;padding:12px;font-size:.97em}
+.ft .sp-result[aria-pressed=true]{background:linear-gradient(110deg,#b56e6740,#8852372d);border-color:var(--gold);box-shadow:inset 0 0 10px #ffddab11}
+.sp-win{color:var(--mint)}
+.sp-lose{color:var(--red)}
+.sp-head,.sp-beat{grid-template-columns:minmax(0,1fr) 6em minmax(0,1fr);text-align:center}
+.sp-head{margin-bottom:8px}
+.sp-beat{font-size:.97em;line-height:1.54;padding:10px 0;border-top:1px solid #f6dea326}
+.sp-beat>div>span,.sp-beat>div>small{display:block}
+.sp-beat em,.sp-beat i{display:inline-block;max-width:100%;margin:0 .12em;text-wrap:balance}
+.sp-beat>div:nth-child(2) span{margin-top:4px;color:var(--gold);font-size:1.1em;font-weight:700;white-space:nowrap}
+.ft .sp-content footer{font-size:.96em;margin-top:10px;flex-wrap:wrap;border-top:1px solid #f3d5902d;padding-top:5px}
+.ft .sp-content footer>span{margin-left:auto;font-size:.92em}
+@media (max-width:675px){
+ .ft .sp-result{flex-direction:column;gap:6px;justify-content:flex-start}
+ .sp-opponents>div>div{flex-direction:column;gap:2px;align-items:flex-start}
+}
+@media (max-width:500px){
+ .ft .ft-sparring{width:96vw}
+ .ft-sparring .ft-inner{padding:13px}
+ .ft-sparring .ft-inner header{padding-bottom:6px;margin-bottom:7px}
+ .ft-sparring .ft-inner h2{font-size:19px}
+ .sp-line{gap:7px}
+ .sp-line>img{width:48px}
+ .ft .sp-line h3{font-size:17px}
+ .sp-line small,.sp-line>span{font-size:12px}
+ .sp-opponents{gap:17px;margin-top:10px}
+ .sp-opponents>.i-next{width:12px}
+ .sp-opponents>div{font-size:13px;padding:8px}
+ .sp-mine,.sp-routes{gap:8px}
+ .sp-content h4{margin:11px auto 10px}
+ .ft .sp-pick{gap:6px;font-size:13px;padding:8px 6px}
+ .sp-pick>div{gap:3px}
+ .sp-pick>div b{font-size:14px;margin-top:3px}
+ .sp-pick>div>.ft-engraving{width:38px}
+ .sp-pick>em{padding-top:6px}
+ .sp-pick small,.sp-pick>span{font-size:12px}
+ .ft .sp-fine,.ft .sp-why{font-size:13px;margin:10px 0 5px;line-height:1.53}
+ .ft .sp-why{padding:10px 12px}
+ .sp-routes{gap:7px;margin:11px 0}
+ .ft .sp-result{padding:8px 2px 6px;font-size:12px}
+ .ft .sp-result b{margin-top:auto}
+ .sp-head,.sp-beat{grid-template-columns:minmax(0,1fr) 4.45em minmax(0,1fr);gap:3px}
+ .sp-beat{font-size:12.5px}
+ .sp-beat small,.sp-head{font-size:12px}
+ .sp-beat>div:nth-child(2) span{font-size:13px}
+ .sp-content footer .kb-link{font-size:13px;padding-inline:2px}
+ .ft .sp-content footer:has([data-ft="spar-reset"])>span{display:none}
+}
+@media(max-width:375px){
+ .ft .ft-sparring .ft-inner{padding:10px}
+ .sp-pick>div{display:flex;flex-direction:column;text-align:center}
+ .sp-pick>div>.ft-engraving{width:34px}
+ .sp-line>img{width:40px}
+ .ft .sp-line h3{font-size:15px}
+ .sp-line>span b{font-size:12px}
+ .sp-result>span svg{width:9px}
+ .sp-result>span {font-size:11.5px}
+}
+@media(max-height:590px) and (min-width:660px){
+ .ft .ft-sparring .ft-inner{padding:12px 17px}
+ .sp-line>img{width:45px}
+ .sp-opponents,.sp-routes{margin-block:8px}
+ .sp-opponents>div,.ft .sp-pick,.ft .sp-result{padding:7px 9px}
+ .sp-opponents>div>span{display:inline;margin-right:5px}
+ .sp-pick>div>.ft-engraving{width:40px}
+ .sp-content h4{margin:7px 0}
+}
+

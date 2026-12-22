@@ -1,0 +1,1120 @@
+/* One inset-free stage. The painted portrait and touch map use the same box. */
+.mode-afterhours #dust,
+.mode-afterhours #sky {
+  display: none;
+}
+.ah {
+  --ah-warm: #ffe3af;
+  --ah-muted: #e4cfdc;
+  --ah-glass: #211329;
+  --ah-color: #694580;
+  --ah-gap: clamp(20px, 5vw, 96px);
+  --ah-head: clamp(66px, 9dvh, 96px);
+  --ah-edge: max(env(safe-area-inset-bottom), 2.8dvh);
+  --ah-line: #ebbf8f70;
+  background: #100b1d;
+  color: #fff4e9;
+  isolation: isolate;
+  user-select: none;
+}
+.ah[data-person='2'] {
+  --ah-glass: #0e1e2c;
+  --ah-color: #387986;
+  --ah-muted: #d7e1ed;
+}
+.ah[data-person='3'] {
+  --ah-glass: #240e23;
+  --ah-color: #883049;
+}
+.ah .partnerArt {
+  inset: 0 auto 0 0;
+  width: clamp(46vw, 85dvh, 59vw);
+  height: 100%;
+  z-index: 1;
+  mask-image: linear-gradient(to right, #000 69%, transparent 99%);
+  animation: lightIn 0.45s ease-out;
+}
+.ah[data-look='night'] .partnerArt {
+  width: clamp(43vw, 65dvh, 55vw);
+}
+.ah .ah-scene,
+.ah .ah-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ah .ah-scene {
+  overflow: hidden;
+}
+.ah .ah-scene > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: ah-enter 0.65s both;
+}
+.ah .ah-shade {
+  z-index: 2;
+  background:
+    linear-gradient(#130a23b9, transparent 16%, transparent 75%, #0d061a88),
+    linear-gradient(100deg, transparent 36%, #08031622 50%, #0a04146b 95%);
+}
+.ah .ah-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  position: absolute;
+  inset: env(safe-area-inset-top) max(env(safe-area-inset-right), 3.4vw) auto max(env(safe-area-inset-left), 3.4vw);
+  height: var(--ah-head);
+  z-index: 4;
+  text-shadow: 0 2px 9px #0a0415;
+}
+.ah-top nav,
+.ah-lead,
+.ah-top button,
+.ah .ah-return,
+.ah-cue,
+.ah-cue button,
+.ah-echo,
+.ah-echo button,
+.ah-diary .ah-tabs,
+.ah-tools button,
+.ah-location,
+.ah-byline,
+.ah-step,
+.ah-step button,
+.ah-picks button,
+.ah-dial,
+.ah-dial button,
+.ah-keys button,
+.ah-staff,
+.ah-staff button,
+.ah-tabs button,
+.ah-foot,
+.ah-souvenir h3,
+.ah-souvenir small {
+  display: flex;
+  align-items: center;
+}
+.ah-lead {
+  gap: 14px;
+  min-width: 0;
+}
+.ah-lead h1 {
+  font-size: clamp(18px, 1.69vw, 29px);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ah-top nav {
+  gap: 4px;
+}
+.ah-top button,
+.ah .ah-return {
+  font-size: 14px;
+  color: var(--ah-warm);
+  height: 39px;
+  min-width: 39px;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  text-shadow: 0 2px 8px #090516;
+  border-radius: 32px;
+  background: #100a2094;
+  backdrop-filter: blur(8px);
+}
+.ah-top nav button:last-child,
+.ah-lead button {
+  width: 40px;
+  border-color: var(--ah-line);
+  padding: 0;
+}
+.ah .ah-top button:is(:enabled:hover, [aria-pressed='true']),
+.ah .ah-return:hover,
+.ah-diary button:enabled:hover,
+.ah-sheet button:enabled:hover:not(.ah-text) {
+  color: #fff8df;
+  border-color: #ffdaa1;
+  background-color: var(--ah-color);
+}
+.ah-top button:disabled,
+.ah-step button:disabled {
+  opacity: 0.58;
+}
+.ah .ah-return {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  right: 4vw;
+  bottom: max(5dvh, env(safe-area-inset-bottom));
+  border-color: var(--ah-line);
+}
+.ah.ah-focused .ah-return {
+  display: flex;
+}
+.ah.ah-focused :is(.ah-top, .ah-sheet, .ah-shade) {
+  display: none;
+}
+.ah .touch-quote {
+  position: absolute;
+  left: 4.5%;
+  bottom: 11%;
+  width: 39%;
+  max-width: 620px;
+  padding: 14px 19px;
+  border-radius: 4px 15px;
+  background: #110717dd;
+  border: 1px solid var(--ah-line);
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.25s;
+  backdrop-filter: blur(10px);
+}
+.ah .touch-quote.spoken {
+  opacity: 1;
+}
+.ah-sheet {
+  position: absolute;
+  right: max(var(--ah-gap), env(safe-area-inset-right));
+  top: calc(51% + 2dvh);
+  transform: translateY(-50%);
+  z-index: 3;
+  width: min(46vw, 790px);
+  max-height: calc(94dvh - var(--ah-head) - env(safe-area-inset-top) - var(--ah-edge));
+  padding: 7px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffe2ad77 transparent;
+  scroll-padding: 10px;
+}
+.ah-location {
+  gap: 7px;
+  color: #ffebc4;
+  letter-spacing: 0.08em;
+  font: 500 clamp(13px, 1.1vw, 17px) system-ui;
+  text-shadow:
+    0 2px 6px #0a0415,
+    0 0 18px #0a0415;
+}
+.ah-location i {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: #f8c890b8;
+  margin: 0 3px;
+}
+.ah-sheet h2 {
+  font-size: clamp(26px, min(3.05vw, 5.6dvh), 54px);
+  letter-spacing: 0.07em;
+  line-height: 1.3;
+  color: #fff7ea;
+  text-shadow:
+    0 2px 6px #0a0316,
+    0 0 18px #0a0415;
+  margin: clamp(7px, 1.55dvh, 18px) 0 clamp(16px, 3.6dvh, 52px);
+}
+.ah-talk,
+.ah-trial,
+.ah-souvenir,
+.ah .ah-diary {
+  --panel: color-mix(in srgb, var(--ah-glass) 91%, transparent);
+  position: relative;
+  border: 1px solid var(--ah-line);
+  border-radius: 3px 18px;
+  background:
+    linear-gradient(112deg, color-mix(in srgb, var(--ah-color) 34%, transparent), transparent 74%), var(--panel);
+  backdrop-filter: blur(15px);
+  box-shadow:
+    0 10px 30px #10032042,
+    inset 0 0 23px #ffe2ac09;
+}
+.ah-talk {
+  padding: clamp(15px, 2dvh, 26px) clamp(17px, 2vw, 34px) 10px;
+}
+.ah-talk:before,
+.ah-souvenir:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 65%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ah-light), transparent);
+}
+.ah-byline {
+  justify-content: space-between;
+}
+.ah-byline strong {
+  font: 600 clamp(18px, 1.62vw, 27px) var(--serif);
+  letter-spacing: 0.12em;
+  color: var(--ah-light);
+}
+.ah-byline small {
+  font: italic 14px Georgia;
+  color: var(--ah-warm);
+}
+.ah .ah-text {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: 500 clamp(17px, 1.46vw, 25px)/1.86 var(--serif);
+  letter-spacing: 0.045em;
+  min-height: 6.5em;
+  padding: 0.75em 0;
+  cursor: pointer;
+}
+.ah .ah-text:disabled {
+  color: inherit;
+  cursor: default;
+}
+.ah-text span {
+  display: block;
+  animation: ah-text 0.24s ease-out;
+}
+.ah-step {
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #f4d99736;
+  padding-top: 4px;
+  font-size: 13px;
+  color: var(--ah-warm);
+}
+.ah-step button,
+.ah-cue button,
+.ah-echo button,
+.ah-foot button {
+  min-height: 34px;
+  border-radius: 5px;
+  gap: 4px;
+  padding: 0 7px;
+}
+.ah-step button:first-child {
+  color: var(--ah-muted);
+}
+.ah-step small {
+  font: 14px Georgia;
+  color: #decdd4;
+  letter-spacing: 0.12em;
+}
+.ah-picks {
+  display: grid;
+  gap: 9px;
+  padding-top: 16px;
+  animation: ah-enter 0.32s ease;
+}
+.ah-picks button {
+  min-height: clamp(51px, 7dvh, 74px);
+  padding: 10px 18px;
+  gap: 15px;
+  color: #fff4df;
+  text-align: left;
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--ah-color) 56%, transparent), transparent),
+    color-mix(in srgb, var(--ah-glass) 91%, transparent);
+  border: 1px solid var(--ah-line);
+  border-radius: 3px 9px;
+  line-height: 1.42;
+  font-size: clamp(15px, 1.2vw, 20px);
+}
+.ah-picks i {
+  font: italic 17px Georgia;
+  color: #ffe1a8;
+}
+.ah-picks button svg {
+  margin-left: auto;
+  color: #ffe1a8;
+}
+.ah-picks button:disabled {
+  color: #dfd0de;
+  border-color: #d9cad450;
+  background: #110819df;
+}
+.ah-picks button small {
+  display: block;
+  color: #d4bbc8;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.ah-echo,
+.ah-answer,
+.ah-cue {
+  color: var(--ah-warm);
+  font-size: 14px;
+}
+.ah-echo {
+  justify-content: space-between;
+  background: #190d21df;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+.ah-answer {
+  padding-bottom: 12px;
+  line-height: 1.5;
+}
+.ah-trial {
+  margin-top: 14px;
+  padding: 11px 20px 14px;
+}
+.ah-cue {
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.ah-cue strong {
+  font: 600 18px var(--serif);
+  letter-spacing: 0.08em;
+}
+.ah-guide {
+  margin-top: 9px;
+  color: var(--ah-muted);
+  font-size: 14px;
+  text-align: center;
+}
+.ah-guide.ah-warn {
+  color: #ffcf9e;
+}
+.ah-rotor {
+  transform-origin: 0 0;
+}
+.ah-kbd {
+  display: none;
+  font: 600 11px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid #ffdca655;
+  background: #0a102299;
+  color: #ffe3b3;
+}
+@media (hover: hover) and (min-width: 720px) {
+  .ah-kbd {
+    display: inline-block;
+  }
+}
+.ah-dial,
+.ah-staff {
+  justify-content: center;
+  gap: clamp(12px, 1.5vw, 25px);
+}
+.ah-dial > svg {
+  width: clamp(94px, 16dvh, 152px);
+}
+.ah-dial button,
+.ah-keys button,
+.ah-foxes button,
+.ah-staff button,
+.ah-tools button {
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  min-height: 41px;
+  border: 1px solid var(--ah-line);
+  background: #ffede508;
+  color: var(--ah-warm);
+  border-radius: 6px;
+}
+.ah-dial button:last-child svg {
+  transform: scaleX(-1);
+}
+.ah-staff {
+  gap: 8px;
+  margin-bottom: 11px;
+}
+.ah-staff button {
+  border-color: transparent;
+  font-size: 14px;
+  min-height: 35px;
+}
+.ah-staff i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #fbdab768;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 14px;
+}
+.ah-staff .active {
+  background: var(--ah-light);
+  color: var(--ah-glass);
+}
+.ah-staff .sung {
+  color: var(--ah-light);
+  border-color: var(--ah-light);
+}
+.ah-foxes,
+.ah-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.ah-keys svg,
+.ah-foxes svg {
+  width: 35px;
+  display: block;
+}
+.ah-foxes button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 8px 2px;
+}
+.ah-foxes .ah-kbd {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+}
+.ah-foxes button:disabled {
+  opacity: 0.56;
+}
+.ah-foxes span {
+  display: block;
+  font-size: 14px;
+  color: #fff4e3;
+}
+.ah-souvenir {
+  padding: clamp(18px, 3vw, 46px);
+}
+.ah-souvenir h3 {
+  font: 600 clamp(17px, 1.3vw, 23px) var(--serif);
+  gap: 7px;
+  color: var(--ah-light);
+}
+.ah-souvenir small {
+  color: var(--ah-warm);
+  font: 500 14px system-ui;
+  margin-left: auto;
+}
+.ah-souvenir p {
+  padding: 22px 0;
+  margin: 20px 0;
+  border-block: 1px solid var(--ah-line);
+  font: 500 clamp(17px, 1.36vw, 23px)/1.8 var(--serif);
+}
+.ah-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.ah-tools button:last-child {
+  background: var(--ah-warm);
+  color: var(--ah-glass);
+}
+.ah .ah-diary {
+  padding: 0;
+  color: #fff6eb;
+  background-color: var(--ah-glass);
+  width: min(92vw, 660px);
+  max-width: unset;
+  max-height: 88dvh;
+  overflow: hidden;
+}
+.ah-diary[open] {
+  display: flex;
+  flex-direction: column;
+}
+.ah-diary::backdrop {
+  background: #060214a8;
+  backdrop-filter: blur(5px);
+}
+.ah-diary .ah-tabs,
+.ah-foot {
+  padding: 11px 18px;
+  gap: 12px;
+  flex: none;
+}
+.ah-diary .ah-tabs {
+  border-bottom: 1px solid var(--ah-line);
+}
+.ah-tabs button {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 5px;
+  color: var(--ah-warm);
+}
+.ah-tabs button[aria-pressed='true'] {
+  background: var(--ah-color);
+  color: #fff8ee;
+}
+.ah-tabs button:last-child {
+  margin-left: auto;
+}
+.ah-foot {
+  border-top: 1px solid var(--ah-line);
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--ah-muted);
+}
+.ah-foot button {
+  color: var(--ah-warm);
+  flex: none;
+}
+.ah-list {
+  overflow: auto;
+  min-height: 0;
+  padding: 15px 18px;
+  scrollbar-width: thin;
+}
+.ah-log h3 {
+  color: var(--ah-warm);
+  margin: 7px 0 12px;
+  font-size: 18px;
+}
+.ah-log p {
+  color: var(--ah-light);
+  margin: 10px 0 20px;
+}
+.ah-log button {
+  display: grid;
+  grid-template-columns: 3em 1fr 16px;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 6px;
+  width: 100%;
+  text-align: left;
+  font: 500 16px/1.6 var(--serif);
+  border-radius: 5px;
+}
+.ah-log b {
+  align-self: start;
+  color: var(--ah-light);
+}
+.ah-log button svg {
+  opacity: 0.72;
+}
+.ah-album > button,
+.ah-album > div {
+  display: grid;
+  gap: 7px;
+  text-align: left;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--ah-line);
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.ah-album > div {
+  color: var(--ah-muted);
+  border-style: dashed;
+}
+.ah-album > * + * {
+  margin-top: 12px;
+}
+.ah-album small {
+  color: var(--ah-warm);
+}
+.ah-album strong {
+  color: var(--ah-light);
+  font: 600 20px var(--serif);
+}
+.ah-confirm {
+  padding: 20px;
+}
+.ah-confirm p {
+  margin: 15px 0;
+  line-height: 1.65;
+}
+@keyframes ah-enter {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ah-text {
+  from {
+    opacity: 0.2;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1040px) {
+  .ah {
+    --ah-gap: 2.7vw;
+  }
+  .ah-top button {
+    padding: 0 9px;
+  }
+  .ah-sheet {
+    width: 49vw;
+  }
+  .ah-talk {
+    padding: 12px 17px 7px;
+  }
+  .ah .ah-text {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .ah-picks button {
+    padding: 9px 13px;
+    gap: 10px;
+  }
+  .ah-trial {
+    padding: 8px 14px 12px;
+  }
+}
+@media (max-width: 710px), (max-aspect-ratio: 1/1) {
+  .ah-top button span {
+    display: none;
+  }
+  .ah-top nav {
+    gap: 3px;
+  }
+  .ah-top nav button {
+    min-width: 35px;
+    height: 35px;
+    padding: 0 6px;
+  }
+  .ah-lead {
+    gap: 8px;
+  }
+  .ah-lead button,
+  .ah-top nav button:last-child {
+    width: 35px;
+    min-width: 35px;
+    height: 35px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .ah {
+    --ah-head: 58px;
+    --ah-gap: 3vw;
+    --ah-edge: max(2dvh, env(safe-area-inset-bottom));
+  }
+  .ah .partnerArt,
+  .ah[data-look='night'] .partnerArt {
+    width: 100%;
+    height: 72%;
+    top: 0;
+    mask-image: linear-gradient(#000 57%, transparent 100%);
+  }
+  .ah .ah-shade {
+    background: linear-gradient(#0e05268c, transparent 16%, transparent 36%, #0e041845 55%, #0a0316b3);
+  }
+  .ah .ah-top {
+    left: 3vw;
+    right: 3vw;
+  }
+  .ah .ah-sheet {
+    width: calc(100% - 2 * var(--ah-gap));
+    top: auto;
+    bottom: var(--ah-edge);
+    transform: none;
+    max-height: calc(73dvh - var(--ah-edge));
+    right: var(--ah-gap);
+  }
+  .ah-sheet h2 {
+    font-size: clamp(23px, 5.6vw, 33px);
+    margin: 4px 0 13px;
+  }
+  .ah .ah-text {
+    min-height: 5.6em;
+    font-size: clamp(16px, 3.6vw, 20px);
+    padding: 0.55em 0;
+    line-height: 1.68;
+  }
+  .ah-picks {
+    gap: 7px;
+    padding-top: 10px;
+  }
+  .ah-picks button {
+    min-height: 45px;
+  }
+  .ah-trial {
+    margin-top: 10px;
+  }
+  .ah-dial > svg {
+    width: clamp(86px, 13dvh, 132px);
+  }
+  .ah .touch-quote {
+    bottom: auto;
+    top: 34dvh;
+    left: 6%;
+    width: 88%;
+    max-width: none;
+    background: #150919ed;
+    font-size: 15px;
+    padding: 8px 12px;
+  }
+  .ah .ah-prompt h2 {
+    display: none;
+  }
+  .ah .ah-prompt .ah-location {
+    padding: 5px 10px;
+    background: #160919bb;
+    width: fit-content;
+    border-radius: 5px;
+    margin-bottom: 6px;
+  }
+  .ah .ah-prompt .ah-text {
+    min-height: auto;
+  }
+  .ah.ah-focused .partnerArt {
+    height: 100%;
+    mask-image: none;
+  }
+}
+@media (max-width: 545px) {
+  .ah-lead h1 {
+    font-size: 16px;
+    letter-spacing: 0.04em;
+  }
+  .ah-top nav button {
+    min-width: 31px;
+  }
+  .ah-souvenir h3 {
+    flex-wrap: wrap;
+  }
+  .ah-souvenir small {
+    font-size: 13px;
+  }
+  .ah-souvenir p {
+    padding: 15px 0;
+    margin: 15px 0;
+  }
+  .ah-dial button,
+  .ah-keys button,
+  .ah-tools button {
+    padding: 7px;
+    gap: 4px;
+    font-size: 14px;
+  }
+  .ah-keys svg {
+    width: 25px;
+  }
+  .ah-foxes,
+  .ah-keys {
+    gap: 6px;
+  }
+  .ah-foxes span,
+  .ah-guide {
+    font-size: 13px;
+  }
+  .ah-diary .ah-tabs,
+  .ah-foot,
+  .ah-list {
+    padding: 9px 11px;
+  }
+  .ah-log button {
+    grid-template-columns: 2.5em 1fr 15px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 375px) {
+  .ah-lead h1 {
+    letter-spacing: 0;
+    font-size: 15px;
+  }
+  .ah-top nav button {
+    min-width: 29px;
+  }
+  .ah-top nav {
+    gap: 1px;
+  }
+  .ah-foxes span {
+    font-size: 12px;
+  }
+  .ah-tools button {
+    font-size: 13px;
+  }
+}
+@media (max-height: 685px) {
+  .ah {
+    --ah-head: 51px;
+  }
+  .ah .ah-sheet {
+    max-height: calc(100dvh - var(--ah-head) - env(safe-area-inset-top) - var(--ah-edge) - 7px);
+  }
+  .ah-sheet h2 {
+    font-size: 24px;
+    margin: 5px 0 10px;
+  }
+  .ah-prompt h2 {
+    display: none;
+  }
+  .ah-prompt .ah-location {
+    margin-bottom: 5px;
+  }
+  .ah .ah-text {
+    font-size: 16px;
+    line-height: 1.55;
+    min-height: 4.5em;
+    padding: 0.45em 0;
+  }
+  .ah .ah-prompt .ah-text {
+    min-height: unset;
+  }
+  .ah-talk {
+    padding: 9px 13px 5px;
+  }
+  .ah-byline strong,
+  .ah-cue strong {
+    font-size: 16px;
+  }
+  .ah-step button,
+  .ah-cue button,
+  .ah-echo button {
+    min-height: 30px;
+  }
+  .ah-step {
+    padding-top: 0;
+  }
+  .ah-picks {
+    gap: 5px;
+    padding-top: 8px;
+  }
+  .ah-picks button {
+    min-height: 39px;
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+  .ah-trial {
+    padding: 6px 10px 9px;
+    margin-top: 7px;
+  }
+  .ah-cue {
+    margin-bottom: 3px;
+  }
+  .ah-dial > svg {
+    width: 78px;
+  }
+  .ah-guide {
+    margin-top: 4px;
+    font-size: 13px;
+  }
+  .ah-staff {
+    margin-bottom: 6px;
+  }
+  .ah-foxes button {
+    gap: 1px;
+    padding: 5px 0;
+  }
+  .ah-foxes svg {
+    width: 28px;
+  }
+}
+@media (max-height: 685px) and (orientation: landscape) {
+  .ah .ah-sheet {
+    top: calc(var(--ah-head) + env(safe-area-inset-top));
+    bottom: var(--ah-edge);
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+  }
+  .ah .ah-sheet > * {
+    flex-shrink: 0;
+  }
+  .ah[data-look='night'] .partnerArt {
+    width: 43vw;
+  }
+  .ah-top button {
+    height: 35px;
+    min-width: 35px;
+  }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .ah {
+    --ah-head: 44px;
+    --ah-edge: max(1dvh, env(safe-area-inset-bottom));
+    --ah-gap: 1.7vw;
+  }
+  .ah .ah-sheet {
+    width: 53.5vw;
+    padding: 4px;
+  }
+  .ah-sheet h2 {
+    font-size: 21px;
+  }
+  .ah-prompt .ah-location,
+  .ah-prompt .ah-byline small,
+  .ah-prompt .ah-step small {
+    display: none;
+  }
+  .ah .ah-prompt .ah-location {
+    display: none;
+  }
+  .ah .ah-text {
+    font-size: 15px;
+    padding: 5px 0;
+    line-height: 1.5;
+  }
+  .ah .ah-prompt .ah-text {
+    padding: 4px 0 0;
+  }
+  .ah-prompt .ah-step {
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    border: 0;
+  }
+  .ah-prompt .ah-step button:last-child {
+    display: none;
+  }
+  .ah-prompt .ah-talk {
+    padding-bottom: 9px;
+  }
+  .ah-souvenir {
+    padding: 14px;
+  }
+  .ah-souvenir p {
+    font-size: 15px;
+    margin: 9px 0;
+    padding: 9px 0;
+  }
+  .ah-tools button {
+    min-height: 34px;
+    padding: 5px;
+    font-size: 14px;
+  }
+  .ah-dial > svg {
+    width: 72px;
+  }
+  .ah-keys svg {
+    width: 25px;
+  }
+  .ah-staff i {
+    width: 26px;
+    height: 26px;
+  }
+  .ah-keys button,
+  .ah-foxes button {
+    padding: 4px 3px;
+    min-height: 34px;
+    font-size: 14px;
+  }
+  .ah-foxes span {
+    font-size: 13px;
+  }
+  .ah-lead h1 {
+    font-size: 16px;
+  }
+  .ah .touch-quote {
+    font-size: 14px;
+    bottom: 7%;
+    padding: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ah-scene .ah-twinkle {
+    animation: ah-glitter 4.1s ease-in-out infinite alternate;
+  }
+  .ah-scene .ah-ripples {
+    animation: ah-current 5s ease-in-out infinite alternate;
+  }
+  .ah-scene .ah-bubbles {
+    animation: ah-drift 7.9s ease-in-out infinite alternate;
+  }
+  .ah-scene .ah-petals {
+    animation: ah-fall 9s ease-in-out infinite alternate;
+  }
+  .ah-scene .ah-rain {
+    animation: ah-shower 0.91s linear infinite;
+  }
+}
+@keyframes ah-glitter {
+  to {
+    opacity: 0.51;
+  }
+}
+@keyframes ah-current {
+  to {
+    transform: translate(16px, 1px);
+    opacity: 0.62;
+  }
+}
+@keyframes ah-drift {
+  to {
+    transform: translate(-5px, -23px);
+    opacity: 0.44;
+  }
+}
+@keyframes ah-fall {
+  from {
+    transform: translate(-22px, -36px);
+  }
+  to {
+    transform: translate(21px, 32px);
+  }
+}
+@keyframes ah-shower {
+  from {
+    transform: translate(10px, -40px);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.8;
+  }
+  to {
+    transform: translate(-9px, 36px);
+    opacity: 0;
+  }
+}
+.ah-top .ah-remembered .i-heart {
+  color: #ffa8bc;
+  filter: drop-shadow(0 0 6px #ffc9bed9);
+}
+.ah.ah-focused .partnerArt {
+  --ah-fit: 1;
+  top: 50%;
+  left: 50%;
+  width: min(100vw, calc(100dvh * var(--ah-fit)));
+  height: min(100dvh, calc(100vw / var(--ah-fit)));
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  transform: translate(-50%, -50%);
+}
+.ah[data-look='night'].ah-focused .partnerArt {
+  --ah-fit: 0.587;
+}
+.ah[data-look='gala'].ah-focused .partnerArt {
+  --ah-fit: 0.894;
+}
+@media (max-aspect-ratio: 1/1) {
+  .ah.ah-focused .partnerArt {
+    mask-image: linear-gradient(transparent, #000 5%, #000 94%, transparent);
+  }
+}
+
+.ah-log .ah-mark {
+  display: block;
+  color: var(--ah-light);
+  font: 500 13px/1.8 system-ui;
+}
+@media (max-aspect-ratio: 1/1) {
+  .ah.ah-focused .touch-quote {
+    top: auto;
+    bottom: max(15dvh, calc(env(safe-area-inset-bottom) + 58px));
+  }
+}
+
+/* The four cue lights keep the melody playable when system or game sound is off. */
+.ah-staff.ah-demo i {
+  animation: ah-note 0.34s ease-in-out;
+  animation-delay: 0.03s;
+}
+.ah-staff.ah-demo i:nth-child(2) {
+  animation-delay: 0.39s;
+}
+.ah-staff.ah-demo i:nth-child(3) {
+  animation-delay: 0.75s;
+}
+.ah-staff.ah-demo i:nth-child(4) {
+  animation-delay: 1.11s;
+}
+@keyframes ah-note {
+  20%,
+  78% {
+    background: #ffdd95;
+    box-shadow: 0 0 18px #f2a54c;
+    color: #301227;
+  }
+}
