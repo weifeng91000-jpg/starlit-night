@@ -1,0 +1,337 @@
+.interactive .port-character {
+  display: none;
+}
+.motion-canvas,
+.touch-plane {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  user-select: none;
+}
+.motion-canvas.ready {
+  opacity: 1;
+}
+.touch-plane {
+  pointer-events: auto;
+  z-index: 1;
+  overflow: clip;
+  opacity: 1;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.touch-tip {
+  position: absolute;
+  left: calc(4.2vw + 52px);
+  bottom: 16.4%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+  height: 41px;
+  letter-spacing: 0.06em;
+  border-radius: 30px;
+  font: 600 14px var(--serif);
+  color: #ffe6bd;
+  background: linear-gradient(115deg, #260f1ccb, #48152ac9);
+  border: 1px solid #e2b37892;
+  box-shadow:
+    0 4px 20px #2001103d,
+    inset 0 1px 6px #fcc76f10;
+  backdrop-filter: blur(10px);
+}
+.tryst .touch-tip {
+  left: 4.2vw;
+  bottom: 6%;
+}
+.touch-tip:is(:hover, [aria-pressed='true']) {
+  color: #fff1cc;
+  border-color: #ffde96;
+  background: #812841dc;
+  box-shadow: 0 0 22px #ff8b5e3d;
+}
+.touch-plane .touch-spot {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.23s;
+  color: #fff4d6;
+  cursor: pointer;
+}
+.touch-plane .touch-spot[hidden] {
+  display: none;
+}
+.touch-spot i {
+  border-radius: 50%;
+  border: 1px solid #ffe8bdba;
+  width: 23px;
+  height: 23px;
+  box-shadow:
+    0 0 0 3px #65213461,
+    0 0 13px #ee7773b8,
+    inset 0 0 9px #fff4c857;
+  background: #47112091;
+  display: grid;
+  place-items: center;
+}
+.touch-spot i:after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: #ffedbf;
+  box-shadow: 0 0 6px #ffdf91;
+  border-radius: 2px;
+}
+.touch-spot b {
+  position: absolute;
+  left: calc(100% - 2px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, #300c1ebd, #431126e6);
+  color: #fff2ce;
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font: 600 13px var(--serif);
+  letter-spacing: 0.06em;
+  border: 1px solid #fec99f8c;
+  text-shadow: 0 1px 2px #200714;
+  backdrop-filter: blur(6px);
+}
+.touch-spot.flip b {
+  left: auto;
+  right: calc(100% - 2px);
+}
+.touch-plane .touch-spot:focus-visible,
+.touch-plane.show-spots .touch-spot {
+  opacity: 1;
+  pointer-events: auto;
+}
+.touch-plane .touch-spot:is(:hover, :focus-visible) i {
+  background: #ad3054;
+  transform: scale(1.2);
+}
+.touch-plane.peek:not(.show-spots) .touch-spot:not(:focus-visible) {
+  opacity: 0.84;
+  pointer-events: auto;
+  animation: heartHint 2.2s both;
+}
+.touch-plane:not(.show-spots) .touch-spot:not(:focus-visible) b {
+  display: none;
+}
+.touch-plane:not(.show-spots) .touch-spot.near:not(:focus-visible) {
+  opacity: 0.7;
+}
+.touch-plane:not(.show-spots) .touch-spot:not(:focus-visible) i {
+  transform: scale(0.48);
+  background: #e07d7d77;
+}
+@keyframes heartHint {
+  0%,
+  19%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  45%,
+  83% {
+    opacity: 0.9;
+    visibility: visible;
+  }
+}
+.touch-caption {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 18px;
+  color: #ffdfb3;
+  font: 500 0.88em var(--serif);
+  letter-spacing: 0.12em;
+  background: #751c345c;
+  border: 1px solid #e5957259;
+  margin-left: 5px;
+  animation: softCaption 3.5s both ease;
+}
+@keyframes softCaption {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  14%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.art-frame {
+  flex-direction: column;
+  gap: 10px;
+}
+.live-enlarge {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  width: min(100%, calc((84dvh - 156px) * var(--ratio)));
+  background: #190b16;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.art-frame .live-enlarge .full {
+  width: 100%;
+  height: 100%;
+}
+.touch-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.touch-menu button {
+  font: 600 15px var(--serif);
+  padding: 6px 15px;
+  border-radius: 18px;
+  color: #ffdfb1;
+  border: 1px solid #dea16972;
+  background: #401427;
+}
+.touch-menu button:is(:focus-visible, :hover) {
+  background: #8f2747;
+  color: #ffedc8;
+}
+.touch-quote {
+  pointer-events: none;
+  text-align: center;
+  letter-spacing: 0.03em;
+  font: 600 17px/1.55 var(--serif);
+  color: #ffebce;
+}
+.mode-read #app > .touch-quote {
+  position: absolute;
+  top: 50%;
+  left: 4%;
+  width: min(40%, 400px);
+  padding: 14px 16px;
+  opacity: 0;
+  border-radius: 15px;
+  background: #290919d9;
+  border: 1px solid #e3a97480;
+  transition: opacity 0.22s;
+}
+.mode-read #app > .touch-quote.spoken {
+  opacity: 1;
+}
+@media (max-width: 1040px), (max-aspect-ratio: 1.35) {
+  .touch-tip {
+    height: 36px;
+    left: calc(3.25vw + 44px);
+    font-size: 13px;
+  }
+}
+@media (max-height: 615px) and (min-width: 611px) and (min-aspect-ratio: 0.84) {
+  .port .touch-tip {
+    bottom: 15%;
+  }
+}
+@media (max-height: 490px) and (min-width: 611px) {
+  .port .touch-tip {
+    left: calc(13% + 43px);
+    bottom: 18%;
+  }
+}
+@media (max-width: 610px), (max-aspect-ratio: 0.83) {
+  .port .touch-tip,
+  .tryst .touch-tip {
+    left: auto;
+    top: calc(35% - 45px);
+    right: 5vw;
+    bottom: auto;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  .touch-tip span {
+    display: none;
+  }
+  .touch-quote {
+    font-size: 14px;
+    min-height: 43px;
+  }
+  .touch-menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .touch-menu button {
+    padding: 6px 16px;
+    font-size: 14px;
+  }
+  .live-enlarge {
+    width: min(100%, calc((88dvh - 218px) * var(--ratio)));
+  }
+  .mode-read #app > .touch-quote {
+    left: 8%;
+    top: 39%;
+    width: 84%;
+  }
+  .touch-spot b {
+    font-size: 12px;
+    padding: 2px 7px;
+  }
+}
+@media (max-height: 706px) and (max-width: 610px) {
+  .port .touch-tip {
+    top: calc(30% - 43px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .touch-plane.peek:not(.show-spots) .touch-spot:not(:focus-visible),
+  .touch-caption {
+    animation: none;
+  }
+}
+.port-stage > .touch-plane,
+.tryst > .touch-plane {
+  z-index: 2;
+  left: var(--center);
+  width: var(--paint);
+  transform: translateX(-50%);
+  right: auto;
+}
+.touch-plane.performing:not(.show-spots) .touch-spot:not(:focus-visible) {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.touch-plane.performing.show-spots .touch-spot:not(:hover, :focus-visible) {
+  opacity: 0.64;
+}
+.touch-plane .touch-spot:active {
+  transform: translate(-50%, -50%);
+}
+.touch-plane:not(.show-spots) .touch-spot.near:not(:focus-visible) i {
+  opacity: 0.6;
+}
+
+.touch-tip { z-index: 6; }
+@media(max-width:610px),(max-aspect-ratio:.83){
+  .port .touch-tip,.tryst .touch-tip {top: min(calc(var(--stage-height) - 125px),23%)}
+}
+.touch-plane.hint-map .touch-spot b {
+  left:calc(50% + var(--lx,38px));
+  top:calc(50% + var(--ly,0px));
+  right:auto;
+  transform:translate(-50%,-50%);
+}
+.touch-plane.hint-map.measure-spots .touch-spot b {display:block!important;visibility:hidden}
+.touch-plane.hint-map.measure-spots .touch-spot {transition:none}
+.touch-plane.hint-map .touch-spot b {pointer-events:inherit}

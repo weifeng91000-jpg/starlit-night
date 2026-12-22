@@ -1,0 +1,67 @@
+/* 败局入口和单拍对照。颜色、弹窗与焦点沿用远征。 */
+.ft .db-entry {
+  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  color:var(--gold);font-size:1em;min-height:44px;max-width:100%;
+  padding:8px 16px;border:1px solid var(--rim);border-radius:6px 16px;
+  background:linear-gradient(115deg,#34203dcc,#57344acc);
+}
+.ft .db-entry>span {font:1.4em/1 Georgia}
+.ft .db-entry:hover {border-color:var(--gold)}
+.ft .ft-debrief {overflow:auto}
+.ft .db-panel .db-beat {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:4px 12px;margin-bottom:12px;color:var(--gold);
+}
+.ft .db-mark {
+  display:inline-flex;align-items:center;gap:3px;
+  color:var(--db-ink);margin-inline:4px;white-space:nowrap;vertical-align:middle;
+}
+.db-panel [data-element="水"] {--db-ink:#83e5ff}
+.db-panel [data-element="火"] {--db-ink:#ff9881}
+.db-panel [data-element="风"] {--db-ink:#79edb9}
+.db-panel [data-element="月"] {--db-ink:#d2b5ff}
+.db-panel [data-element="光"] {--db-ink:#ffe6a1}
+.ft .db-panel table {
+  width:100%;table-layout:fixed;border-spacing:0;border-radius:8px 20px 8px 20px;
+  overflow:hidden;background:#100c1e9c;border:1px solid var(--rim);
+}
+.ft .db-panel :is(th,td) {
+  padding:7px 3px;text-align:center;font-weight:400;line-height:1.4;
+  border-right:1px solid #ffd59a38;
+}
+.ft .db-panel tr>:first-child {width:29%;color:var(--soft)}
+.ft .db-panel tr>:last-child {border-right:0;background:#bc9eff0c}
+.ft .db-panel thead th {background:#fbd6930c;color:var(--soft)}
+.ft .db-panel thead th[data-element] {
+  box-shadow:inset 0 2px var(--db-ink);
+  background:linear-gradient(165deg,color-mix(in srgb,var(--db-ink) 17%,#21152e),#21152e);
+}
+.ft .db-panel th strong {
+  display:block;color:#fff1cf;font-size:1.1em;
+  margin-top:3px;overflow-wrap:anywhere;text-wrap:balance;
+}
+.ft .db-panel tbody :is(th,td) {border-top:1px solid #fff3db1c}
+.ft .db-panel td {font:600 1.18em/1.25 Georgia,serif}
+.ft .db-panel tbody tr:first-child td {color:var(--mint)}
+.ft .db-panel tbody tr:nth-child(2) td {color:var(--red)}
+.ft .db-panel .db-why {color:#ffedc7;line-height:1.7;margin:14px 0 6px;text-wrap:pretty}
+.ft .db-panel .db-limit {color:var(--soft);font-size:max(.93em,14px);margin:0}
+.ft .db-panel .ft-action {min-height:44px;max-width:100%;white-space:normal}
+@media(max-width:400px) {
+  .ft .db-panel .ft-choices {gap:8px}
+  .ft .db-panel .ft-choices .ft-action {padding-inline:10px}
+  .ft .db-panel th strong {font-size:1em}
+  .ft .db-panel .db-mark {margin-inline:2px}
+  .ft .db-panel .db-mark svg {width:14px}
+}
+@media(max-width:360px) {
+  .ft .db-entry {gap:6px;padding-inline:10px;white-space:normal}
+  .ft .ft-debrief .ft-inner {padding:12px}
+  .ft .db-panel .ft-choices {flex-direction:column}
+  .ft .db-panel .ft-choices .ft-action {width:100%}
+}
+@media(max-height:570px) {
+  .ft .db-panel :is(th,td) {padding-block:4px}
+  .ft .db-panel .ft-choices,.ft .db-panel .db-why {margin-top:10px}
+  .ft .ft-debrief header {margin-bottom:8px;padding-bottom:6px}
+}

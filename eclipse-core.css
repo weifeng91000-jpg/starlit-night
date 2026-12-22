@@ -1,0 +1,50 @@
+/* State-sensitive accents, shared by the full launcher and the offline build. */
+.cr-root .cr-st-voice, .ec-rules, .cr-root .cr-cb-voice {display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.ec-rules {font:600 13px var(--serif);color:#f6d8a8;border-bottom:1px solid #efcea68a;padding:3px 0}
+.ec-rates h3{color:var(--gold);font-size:18px}
+#panel .ec-rates p{font-size:15px;margin:6px 0 14px;line-height:1.75}
+.ec-build-note,.ec-match {color:#acceef;font-size:13px;line-height:1.5}
+.cr-root .cr-pity-top{flex-wrap:wrap;gap:6px}
+.cr-root .cr-rate-chips{display:inline-flex;flex-wrap:wrap}
+.cr-root .cr-st-elem .cr-ico,.cr-root .cr-ticket-bar .cr-ico,.cr-root .cr-weak-row .cr-ico{vertical-align:middle}
+.cr-root .cr-coach-banner.is-card-speech p{text-wrap:pretty}
+.cr-root .cr-starter-card .cr-st-voice {min-width:58px;min-height:29px}
+@media(max-width:650px) {
+ .cr-root .cr-pity-top{justify-content:center}
+ .cr-root .cr-pity-top>span{font-size:12px}
+ .cr-root .cr-pity-top .cr-rate-chips em{font-size:11px}
+ .cr-root .cr-wish-head>p:has(.ec-rules){display:block;font-size:12px}
+ .cr-root .cr-wish-head>p:has(.ec-rules) b{font-size:12px}
+ .cr-root .cr-starter-card .cr-st-voice{font-size:11px}
+ .ec-build-note,.ec-match{font-size:12px}
+}
+.ec-next{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums;color:#f5f0e7;padding:9px 11px;border-left:2px solid #e9cc8f;background:#f4cd7a12;font-size:14px}
+.ec-next b,.ec-table summary,.ec-table b{color:#ffe0ab}
+.ec-table{font-size:14px;margin:9px 0 20px}
+.ec-table summary{cursor:pointer;padding:4px 0}
+.ec-table div{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:0 14px;margin:6px 0}
+.ec-table span{display:flex;justify-content:space-between;border-bottom:1px solid #c2b8d42b;padding:6px 0;font-variant-numeric:tabular-nums}
+.ec-table small{line-height:1.6;color:#c8c8d9}
+.ec-pair{border-top:1px solid #d8ca9b33;margin:auto 0 0;padding:10px 0 0;letter-spacing:.02em;line-height:1.55;font-size:12px}
+.ec-pair b{font-family:var(--serif);font-size:14px;color:#f9d8a7}
+.ec-pair p{margin:5px 0;color:#e3ebfe}
+.cr-root .cr-sp-meta .ec-pair small{display:block;color:#adbdd6;line-height:1.5}
+@media(max-height:710px),(max-width:1140px){.cr-root .cr-sp-meta .ec-pair small{display:none}.ec-pair{padding-top:5px}.ec-pair p{margin:2px 0}}
+/* Size both layers from the card. A tall portrait must not set the grid row height. */
+.cr-root .cr-ally-unit .cr-unit-art{background:#12192b}
+.cr-root .cr-unit-art > :is(img:first-child,.cr-blink-canvas){position:absolute;left:0;top:27px;height:calc(100% - 27px);object-position:50% 8%}
+.cr-root .cr-unit-elem{top:3px;left:4px;box-shadow:none;border:none;background:transparent;padding-inline:3px}
+.cr-root .cr-acting-flare{top:3px;right:4px;padding-inline:6px}
+.cr-root .cr-enemy-card,.cr-root .cr-boss-hud,.cr-root .cr-bh-top{min-width:0}
+.cr-root .cr-boss-hud{grid-template-columns:minmax(0,1fr)}
+@media(min-width:830px){
+ .cr-root .cr-enemy-zone.is-multi.has-strip-boss{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+ .cr-root .cr-enemy-zone.is-multi .is-vanguard .cr-bh-top strong{white-space:normal;font-size:12px;line-height:1.5}
+ .cr-root .cr-enemy-zone.is-multi .is-vanguard{padding-inline:6px}
+}
+@media(max-width:1120px){.cr-root .cr-unit-elem small{display:none}}
+@media(max-width:960px){.cr-root .cr-unit-elem i{display:none}}
+.cr-root .cr-gm-head{flex-wrap:wrap;row-gap:2px}
+.cr-root .cr-gm-head>span{white-space:nowrap}
+.cr-root .cr-enemy-zone.is-multi .is-leader .cr-bh-top strong{white-space:normal;line-height:1.38;font-size:clamp(12px,.96vw,16px)}
+@media(max-width:1350px){.cr-root .cr-enemy-zone.is-multi .cr-gm-head i{display:none}}

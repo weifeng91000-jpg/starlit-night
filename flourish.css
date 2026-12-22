@@ -1,0 +1,56 @@
+/* Hand-row cut-ins. Status counters and the actual weapon path above are
+   left visible throughout. Nothing in the illustration is deformed. */
+.ft-flourish {position:absolute;inset:0;grid-row:2/3;grid-column:1/2;pointer-events:none;z-index:10;container-type:size}
+.bf-screen {position:absolute;inset:-4% 0;display:grid;place-items:center;overflow:hidden;isolation:isolate;
+  background:linear-gradient(transparent,#120c1fe5 22% 82%,transparent);animation:bf-mask .965s ease both}
+.bf-band {position:relative;width:min(99cqw,590cqh);height:min(100cqh,40cqw);container-type:size;
+  filter:drop-shadow(0 3px 12px #090419c9);animation:bf-reveal .94s cubic-bezier(.19,.75,.28,1) both}
+.bf-scene {position:absolute;inset:0;background:#120c20;overflow:hidden;
+  clip-path:polygon(0 9%,100% 0,97% 87%,2% 100%)}
+.bf-scene::before,.bf-edge {content:'';position:absolute;inset:0;
+  background:linear-gradient(119deg,transparent 47%,var(--ink) 49%,transparent 52%),
+   repeating-linear-gradient(-7deg,transparent 0 16px,#fffaca33 17px,transparent 19px 28px),
+   linear-gradient(115deg,var(--ink),transparent 68%,var(--ink2));opacity:.35}
+.bf-edge {z-index:4;background:linear-gradient(92deg,var(--ink),#ffffd6 30%,#c38b5d 58%,#ffefbe 87%,var(--ink2));opacity:1;
+  clip-path:polygon(0 9%,100% 0,100% 1.7%,1% 10.5%,3% 97.7%,97% 84.5%,100% 0,97% 87%,2% 100%)}
+.bf-face {position:absolute;inset:0 auto 0 0;width:54%;overflow:hidden;mask-image:linear-gradient(90deg,#000 64%,transparent 99%)}
+.bf-scene .bf-face>svg,.bf-scene .bf-face>img {display:block;width:100%;height:100%;position:absolute;inset:0}
+.bf-scene .bf-face>img {width:max(126%,360cqh);height:auto;max-width:none;top:46%;left:50%;translate:-50% -9%}
+.bf-face.bf-last {left:auto;right:0;mask-image:linear-gradient(-90deg,#000 61%,transparent 99%)}
+.bf-glint {position:absolute;top:-40%;bottom:-40%;left:0;width:24%;opacity:.53;
+  background:linear-gradient(90deg,transparent,var(--ink),#fffbe9 65%,transparent);
+  mix-blend-mode:screen;animation:bf-pass .7s cubic-bezier(.17,.56,.31,1) .055s both}
+.bf-signet {position:absolute;top:48%;left:47%;height:min(136cqh,39cqw);aspect-ratio:1;color:var(--ink);
+  transform:translate(-50%,-50%);background:radial-gradient(closest-side,#271739e3 1%,#2b152da3 38%,transparent)}
+.bf-ring,.bf-weapon {width:100%;height:100%;position:absolute;inset:0}
+.bf-ring {opacity:.54;animation:bf-ring 1.12s cubic-bezier(.23,.64,.27,1) both}
+.bf-weapon[src$="/arm5.webp"],.bf-screen[data-hero="5"] .bf-weapon {scale:.615}
+.bf-weapon {filter:drop-shadow(0 2px 5px #140913) drop-shadow(0 0 6px var(--ink));animation:bf-rise .96s cubic-bezier(.19,.78,.18,1) both}
+.bf-tale {position:absolute;left:55%;width:40%;top:46%;transform:translateY(-50%);line-height:1.12;
+  text-shadow:0 1px 5px #1a0b17,0 2px 17px #170619,0 0 10px #150521;color:#ffefd1;
+  text-align:center;font-family:var(--serif);animation:bf-letter .89s .045s ease-out both}
+.bf-tale small {font-size:min(3.8cqw,13cqh);color:var(--ink);display:flex;justify-content:center;align-items:center;gap:.35em;font-weight:650;white-space:nowrap}
+.bf-tale small::before,.bf-tale small::after {content:'';width:13%;height:1px;background:linear-gradient(90deg,transparent,var(--ink))}
+.bf-tale small::after {transform:rotate(180deg)}
+.bf-tale strong {display:block;font-size:min(8.25cqw,34cqh);font-weight:850;letter-spacing:.064em;margin-top:.115em;white-space:nowrap}
+.bf-duet .bf-face {width:43%;mask-image:linear-gradient(90deg,#000 61%,transparent 95%)}
+.bf-duet .bf-face.bf-last {mask-image:linear-gradient(-90deg,#000 61%,transparent 95%)}
+.bf-duet .bf-tale {left:31%;width:38%}
+.bf-duet .bf-signet {left:50%;height:113%;opacity:.49;--twist:0deg}
+.bf-duet .bf-tale small {color:#fff2d4}
+@keyframes bf-mask {0%,100%{opacity:0}15%,81%{opacity:1}}
+@keyframes bf-reveal {
+  0% {clip-path:polygon(0 0,9% 0,0 100%,0 100%)}
+  27%,78% {clip-path:polygon(0 0,110% 0,100% 100%,0 100%)}
+  100% {clip-path:polygon(109% 0,110% 0,100% 100%,100% 100%)}
+}
+@keyframes bf-letter {0%{opacity:0;translate:18% 0}35%,85%{opacity:1;translate:0 0}100%{opacity:0}}
+@keyframes bf-ring {from{transform:rotate(-55deg)}to{transform:rotate(56deg)}}
+@keyframes bf-pass {from{transform:translateX(-160%) skewX(-30deg)}to{transform:translateX(550%) skewX(-30deg)}}
+@keyframes bf-rise {
+  from {transform:translate(-6%,36%) rotate(-58deg) scale(.8)}
+  44% {transform:translate(0,0) rotate(var(--twist)) scale(1.08)}
+  to {transform:translate(0,1%) rotate(var(--twist)) scale(.96)}
+}
+@media(prefers-reduced-motion:reduce) {.ft-flourish {display:none}}
+
