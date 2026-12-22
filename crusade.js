@@ -4471,6 +4471,45 @@
     tick()
   }
 
+  // Keep the original slot for targeting effects, without the live card's controls or buffs.
+  function renderFallenAlly(a, idx, portrait, justFell) {
+    const h = a.hero
+    return `<div class="cr-ally-unit pos-${idx} is-ko${justFell ? ' is-falling' : ''}${justFell && a.jiggle ? ' is-jiggling' : ''}"
+                 role="group" aria-label="${h.full}，阵亡" style="--stagger:${idx}">
+      <div class="cr-unit-art">
+        <img src="${portrait}" alt="" decoding="async">
+        <span class="cr-unit-elem"><i>${h.rank}</i> ${h.element}·${h.role} <small>Lv.${a.lv}</small></span>
+        <div class="cr-ko-veil" aria-hidden="true">
+          <svg class="cr-ko-cracks" viewBox="0 0 200 360" preserveAspectRatio="none" fill="currentColor">
+            <path d="M0 52 34 83 26 88 63 112 22 89 30 83 0 58ZM32 83 45 68 48 48 48 68ZM24 89 20 113 3 132 19 112Z"/>
+            <path d="M200 302 156 272 161 259 126 240 165 258 160 271 200 296ZM158 272 126 284 112 306 124 283ZM163 259 181 240 184 224 183 241Z"/>
+          </svg>
+          <div class="cr-ko-seal">
+            <svg viewBox="0 0 108 82" fill="currentColor" class="cr-ko-crest">
+              <circle cx="54" cy="43" r="33" fill="#140f1e" fill-opacity=".83" stroke="#d7af83" stroke-width="1.3"/>
+              <circle cx="54" cy="43" r="29" fill="none" stroke="#966556" stroke-width="1"/>
+              <g stroke="#221523" stroke-width="1.6" stroke-linejoin="round" fill="#d4af84">
+                <path d="M5 7 19 12 83 64 87 59 90 61 87 67 99 74 95 79 83 71 77 77 74 74 79 68 13 18Z"/>
+                <path d="M103 7 89 12 25 64 21 59 18 61 21 67 9 74 13 79 25 71 31 77 34 74 29 68 95 18Z"/>
+              </g>
+              <path d="M54 0 57 7 64 10 57 13 54 20 51 13 44 10 51 7Z"/>
+              <path fill-rule="evenodd" stroke="#271622" stroke-width="2" stroke-linejoin="round"
+                d="M54 20C39 20 29 30 31 43L35 50 34 57 42 60 44 68 64 68 66 60 74 57 73 50 77 43C79 30 69 20 54 20Z
+                   M38 40Q35 55 46 51Q51 49 51 45ZM70 40Q73 55 62 51Q57 49 57 45ZM54 51 50 58 54 57 58 58Z"/>
+              <path d="M49 62V69M54 61V69M59 62V69" stroke="#271622" stroke-width="2.5"/>
+            </svg>
+            <strong>阵亡</strong>
+          </div>
+        </div>
+        ${justFell && a.popup ? `<b class="cr-float-num is-hurt">${a.popup.text}</b>` : ''}
+        <div class="cr-unit-bars">
+          <div class="cr-uname"><b>${h.name}</b><span>0<i class="cr-hp-max">/${a.maxHp}</i></span></div>
+          <div class="cr-hbar"></div>
+        </div>
+      </div>
+    </div>`
+  }
+
   function mount(el, ctx) {
     const { st, asset, save, sfx, toast, initialTab = 'stages', bootAction = null } = ctx
     const cs = loadState()
@@ -6054,7 +6093,8 @@
       })
       prevAllyHpPct = {}
       battle.allies.forEach((a) => {
-        prevAllyHpPct[a.id] = Math.max(0, Math.min(100, Math.round((a.hp / a.maxHp) * 100)))
+        // A living ally below 0.5% still needs the one-shot defeat animation on the next hit.
+        prevAllyHpPct[a.id] = Math.max(a.alive ? 1 : 0, Math.min(100, Math.round((a.hp / a.maxHp) * 100)))
       })
     }
 
@@ -7769,18 +7809,19 @@
           <div class="cr-ally-side count-${b.allies.length}">
             <div class="cr-squad-formation count-${b.allies.length}" role="group" aria-label="我方出战女伴">
               ${b.allies.map((a, idx) => {
-                const isAct = b.phase === 'play' && idx === b.activeIdx && a.alive
                 const useStrip = (cs.wearStrip.includes(a.id) || a.damaged || a.lust >= 90) && !!a.hero.stripArt
+                if (!a.alive) return renderFallenAlly(a, idx, artOf(a.id, useStrip), prevAllyHpPct[a.id] > 0)
+                const isAct = b.phase === 'play' && idx === b.activeIdx
                 const hpW = Math.round((a.hp / a.maxHp) * 100)
                 const prevAllyW = prevAllyHpPct[a.id] ?? hpW
-                return `<div class="cr-ally-unit rank-${a.hero.rank.toLowerCase()} pos-${idx} ${isAct ? 'is-active' : 'is-waiting'} ${!a.alive ? 'is-ko' : ''} ${a.damaged ? 'is-blush' : ''} ${a.entangled > 0 ? 'is-entangled' : ''} ${a.jiggle ? 'is-jiggling' : ''} ${a.lust >= 100 ? 'is-lust-max' : ''}" style="--ec:${ELEM_META[a.hero.element].color};--stagger:${idx}">
+                return `<div class="cr-ally-unit rank-${a.hero.rank.toLowerCase()} pos-${idx} ${isAct ? 'is-active' : 'is-waiting'} ${a.damaged ? 'is-blush' : ''} ${a.entangled > 0 ? 'is-entangled' : ''} ${a.jiggle ? 'is-jiggling' : ''} ${a.lust >= 100 ? 'is-lust-max' : ''}" style="--ec:${ELEM_META[a.hero.element].color};--stagger:${idx}">
                   <span class="cr-ground-ring" aria-hidden="true"></span>
                   ${isAct ? `<b class="cr-acting-flare">当前出招</b>` : ''}
                   <div class="cr-unit-art" data-cr="tease-ally" data-val="${idx}" title="轻触${a.hero.name}挑逗互动（${a.hero.personaTag}）">
                     <img src="${artOf(a.id, useStrip)}" alt="${a.hero.full}" decoding="async">
-                    ${a.alive && eyelids(useStrip ? a.hero.stripArt : 'asset' + a.id + '.webp') ? `<span class="cr-blink-canvas" data-blink-unit="ally-${idx}" data-blink-key="${useStrip ? a.hero.stripArt : 'asset' + a.id + '.webp'}" data-blink-fit="cover18" data-blink-mood="${a.entangled > 0 || a.lust >= 90 ? 'aroused' : 'idle'}" aria-hidden="true"><canvas hidden></canvas></span>` : ''}
+                    ${eyelids(useStrip ? a.hero.stripArt : 'asset' + a.id + '.webp') ? `<span class="cr-blink-canvas" data-blink-unit="ally-${idx}" data-blink-key="${useStrip ? a.hero.stripArt : 'asset' + a.id + '.webp'}" data-blink-fit="cover18" data-blink-mood="${a.entangled > 0 || a.lust >= 90 ? 'aroused' : 'idle'}" aria-hidden="true"><canvas hidden></canvas></span>` : ''}
                     <span class="cr-unit-elem"><i>${a.hero.rank}</i> ${a.hero.element}·${a.hero.role} <small>Lv.${a.lv}</small></span>
-                    ${a.lust >= 100 && a.alive ? `<em class="cr-blush-tag is-lust-burn">♥ 欲火满溢</em>` : a.damaged && a.alive ? `<em class="cr-blush-tag">👗 褪衣觉醒</em>` : ''}
+                    ${a.lust >= 100 ? `<em class="cr-blush-tag is-lust-burn">♥ 欲火满溢</em>` : a.damaged ? `<em class="cr-blush-tag">👗 褪衣觉醒</em>` : ''}
                     ${a.popup ? `<b class="cr-float-num ${a.popup.heal ? 'is-heal' : 'is-hurt'}">${a.popup.text}</b>` : ''}
                     <div class="cr-unit-bars">
                       <div class="cr-status-chips">
