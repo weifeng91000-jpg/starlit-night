@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>绝技取景校样</title>
+<link rel="stylesheet" href="flourish.css">
+<style>
+body{background:#170e23;color:#f2ddb0;margin:6px;--serif:Songti SC,serif}
+body *{box-sizing:border-box}
+section{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:6px}
+article{display:grid;grid-template-rows:0 1fr 0;position:relative;aspect-ratio:var(--ratio,4);overflow:hidden;background:#26182b}
+header{margin-bottom:5px}
+.bf-screen,.bf-band,.bf-tale,.bf-glint,.bf-ring,.bf-weapon{
+ animation-play-state:paused;animation-delay:var(--frame,-.55s)
+}
+</style>
+<header><button id="angles">窄屏</button> <button id="change">切换礼服</button> <label>定格<input id="seek" type="range" min="0" value="550" max="994"></label></header>
+<section></section>
+<script src="runtime.js"></script>
+<script src="campaign.js"></script>
+<script src="tryst.js"></script>
+<script>
+let variant=0,compact=false
+const C=window.Campaign,heroes=Object.values(C.heroes),asset=s=>'assets/'+s,
+  tones=['','#ddc2ff','#8be8f4','#ffbcd0','#ffa892','#ff9c97','#dabbff','#94f2cc','#ffe3a0']
+const surface=document.querySelector('section')
+function show(){
+  let plate=(c,a)=>'<article><div class="ft-flourish">'+StarRuntime.flourish(c,a,{
+    name:n=>C.heroes[n].name,tint:n=>tones[n],asset,picture:n=>n>3?'<img src="'+asset('asset'+n+'.webp')+'">':
+      Wardrobe.picture(asset,n,variant===1?'night':variant===2&&n===1?'gala':'field','cutin')
+  })+'</div></article>'
+  surface.innerHTML=heroes.map(h=>plate(h.cards[4])).join('')+C.duets.ids.flatMap(p=>C.duets.crew(p).map(a=>plate(C.duets.card(p),a))).join('')
+}
+document.getElementById('change').onclick=()=>{variant=(variant+1)%3;show()}
+document.getElementById('angles').onclick=()=>{
+  compact=!compact
+  surface.style.setProperty('--cols',compact?3:2)
+  surface.style.setProperty('--ratio',compact?2.53:4)
+}
+document.getElementById('seek').oninput=e=>surface.style.setProperty('--frame',-e.target.value+'ms')
+show()
+</script>
+</html>
+

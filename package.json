@@ -1,0 +1,28 @@
+{
+  "name": "starport-eclipse",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "dev:legacy": "python3 -m http.server 9030 --bind 127.0.0.1",
+    "dev": "python3 -m http.server 9040 --bind 127.0.0.1",
+    "build:room": "esbuild stage/index.js --bundle --target=es2020 --legal-comments=none --minify --outfile=character.js",
+    "typecheck": "tsc --noEmit",
+    "build:core": "esbuild engine/runtime.ts --bundle --target=es2020 --minify --legal-comments=none --outfile=runtime.js",
+    "build:campaign": "esbuild engine/expedition.js --bundle --target=es2022 --charset=utf8 --legal-comments=none --outfile=campaign.js && esbuild engine/archive.js --bundle --target=es2022 --charset=utf8 --legal-comments=none --outfile=archive.js",
+    "build:arena": "esbuild engine/arena.ts --bundle --target=es2020 --minify --legal-comments=none --outfile=arena.js",
+    "build:engine": "npm run typecheck && npm run build:campaign && npm run build:core && npm run build:arena",
+    "build": "npm run build:engine && npm run build:room && node build.mjs",
+    "test": "npm run build:engine && node --test --test-concurrency=1 --test-reporter=spec test-*.mjs",
+    "build:godot": "node export-godot.mjs",
+    "test:godot": "node checks-godot.mjs && node checks-summon.mjs && node checks-gameplay.mjs && node checks-wardrobe.mjs && node checks-raid.mjs && node checks-stars.mjs",
+    "build:full": "npm run build:engine && node native-deals.mjs && npm run build:room && npm run build:godot && node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0",
+    "typescript": "7.1.2"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  }
+}

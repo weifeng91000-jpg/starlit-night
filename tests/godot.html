@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>星港长夜 · 引擎联调</title>
+<style>
+body{max-width:870px;margin:6vh auto;padding:20px;background:#10182b;color:#eaf2ff;font:17px/1.6 system-ui}
+h1{font-size:27px;color:#ffdfa6} #stage{height:240px;position:relative;background:radial-gradient(ellipse,#365073,#16213b);border-radius:16px;overflow:hidden}
+#party,#enemy{position:absolute;height:100%;top:0}#party{width:20%}#enemy{left:33%;width:40%}
+pre{white-space:pre-wrap;color:#85f5d2}a{color:#fce2b7}
+</style></head><body>
+<h1>星港长夜 · 引擎联调</h1><p>使用临时牌局。此页不读写玩家存档。</p>
+<div id="stage"><div id="party"></div><div id="enemy"></div></div>
+<pre id="result" role="status">正在检查 WebAssembly 和引擎回调…</pre>
+<a href="./?review=1">进入星港试演</a>
+<script src="campaign.js"></script>
+<script src="summon.js"></script>
+<script src="runtime.js"></script>
+<script src="tryst.js"></script>
+<script>
+const samples=[]
+let input,board,command
+window.StarportRules=(op,data)=>{if(op==='combat.resolve')command=structuredClone(data)}
+window.StarBattle={settle(f){input=structuredClone(f)}}
+for(const [id,legend] of [...Campaign.stages.map(s=>[s.id,false]),...[5,10,15,20,25,30].map(id=>[id,true])]){
+ const b=Campaign.challenge({pool:{owned:[1,2,3]},campaign:{...Campaign.initial(),cleared:30,team:id%2?[1,2]:[3,1],deck:'nova'}},id,()=>3,id*412,legend)
+ if(id===10&&!legend)board=Campaign.view(b)
+ while(b.phase!=='done'){
+  if(b.phase==='play'){
+   const expected=Campaign.preview(b,0,b.player.energy===3)
+   samples.push({input,expected,command})
+  }
+  Campaign.act(b,Campaign.hint(b))
+ }
+}
+delete window.StarBattle
+delete window.StarportRules
+function tour(){
+ const st={pool:Pool.initial(),xp:{1:96},bonds:{},battles:{}}
+ const history=[]
+ for(const stage of [1,2,3,5,10,15,20,25,30]){
+  const boss=stage%5===0
+  const b=Campaign.challenge({pool:{owned:[1,2,3]},campaign:{...Campaign.initial(),cleared:30,team:[1,2],deck:'nova'}},stage,()=>3,412*stage,boss)
+  for(let i=0;b.phase!=='done'&&i<25;i++){
+   history.push([b.turn,b.intent,Campaign.act(b,Campaign.hint(b))])
+  }
+  if(b.phase!=='done')throw Error('牌局未能结束')
+ }
+ const gain=StarRuntime.progression.expedition(st,[1,2],{stageId:3,win:true,first:true,tickets:9},false)
+ const rows=Pool.draw(st.pool,10,()=>0.53)
+ const album=StarRuntime.journal.overview(st)
+ const looks=[Wardrobe.available(st,1,'gala'),Wardrobe.available(st,3,'field')]
+ return {history,st,gain,rows,album,looks}
+}
+const baseline=tour()
+</script>
+<script src="web/star.js"></script>
+<script src="arena.js"></script>
+<script src="crusade.js"></script>
+<script>
+const statusLine=document.querySelector('#result')
+const test=(ok,text)=>{if(!ok)throw Error(text)}
+const normal=x=>Array.isArray(x)?x.map(normal):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,normal(x[k])])):x
+const deadline=performance.now()+25000
+function check(){
+ if(performance.now()>deadline){statusLine.textContent='引擎启动超时 · '+window.StarBattle?.version;return}
+ const api=window.StarBattle
+ if(!api?.version?.startsWith('Godot 4.'))return requestAnimationFrame(check)
+ try{
+  const r=api.order(board,{type:'play',index:0})
+  test(r===true&&api.order(board,{type:'play',index:18})===false,'GDScript 出牌校验未返回')
+  let n=0
+  for(const sample of samples){
+   const full=StarportRules('combat.resolve',sample.command)
+   test(JSON.stringify(normal(full))===JSON.stringify(normal(sample.expected)),'强化和技能结算异常 '+(n+1))
+   const answer=api.settle(sample.input)
+   test(answer&&JSON.stringify(normal(answer))===JSON.stringify(normal(sample.expected)),'GDScript 与规则模块的得分不一致，第 '+(n+1)+' 帧')
+   n++
+  }
+  const actual=tour()
+  test(JSON.stringify(normal(actual))===JSON.stringify(normal(baseline)), '战斗和抽卡联动不一致')
+  test(StarportRules('story.date',{replay:false,known:false,choice:true})?.bond===3,'私笺首次奖励')
+  test(StarportRules('story.date',{replay:true,known:true,choice:true})?.bond===0,'私笺防重复')
+  test(StarportRules('wardrobe.parts',{id:3,look:'field'}).includes('fox'),'绯雪装饰')
+  test(StarportRules('trial.hit',{hp:100,damage:20,bonus:10,ignite:false})===22,'剧情战加成')
+  test(StarportRules('combat.flow',{event:'end',state:'windup'})==='resume','跳过演出')
+  const C=window.StarCrusade
+  for(const id of C.STARTER_IDS){
+    const st={pool:Pool.initial(),xp:{},bonds:{}}, cs=C.freshState()
+    test(C.pickStarterCompanion(st,cs,id).ok,'初契')
+    const b=C.engine.createBattle({stage:C.STAGES[0],squadIds:cs.squad,levelFn:()=>1})
+    for(let turn=0;turn<30&&b.phase==='play';turn++){
+      test(C.engine.act(b,C.engine.autoPickMove(b)).ok,'出招')
+    }
+    test(b.phase==='win','首战 '+id)
+    test(C.nextOdds(st,cs).ranks.UR===6,'实时概率')
+    const before=JSON.stringify([st,cs])
+    test(C.summonExpanded(st,cs,1,()=>.001,true)[0].hero.rank==='UR','首抽概率')
+    test(JSON.stringify([st,cs])===before,'试抽隔离')
+    test(C.lootPlan(C.STAGES[0],true,cs,[id]).outfit,'首胜掉落')
+    C.equipRelic(st,cs,id,'garter_lace')
+    C.engine.resolveElemReaction('风','火')
+  }
+  const counts=StarportDiagnostics()
+  const eclipse=Object.keys(counts).filter(k=>/^(raid|stars)\./.test(k))
+  for(const key of ['raid.hit','raid.reaction','raid.turn','raid.auto','stars.starter','stars.odds','stars.draw','stars.stats','stars.equip','stars.loot']){
+    test(counts[key]>0,'未在引擎执行 '+key)
+  }
+  for(const key of ['combat.resolve','combat.think','combat.flow','summon.draw','journey.promote','journey.journal','story.date','wardrobe.parts','trial.hit']){
+    test(counts[key]>0,'未在引擎执行 '+key)
+  }
+  test(Object.values(counts).every(n=>n>0),'触发了兼容逻辑')
+  statusLine.textContent=api.version+' · 三人首战、首抽与试抽隔离通过，已执行 '+eclipse.length+' 类新增指令。\n出牌校验通过\n30 关和 6 个传奇首领共 '+n+' 个结算样本全部一致。\n9 场人机对局、首通升级、十连、手账、私笺、换装和剧情战通过。\n正在测试命中和收尾…'
+  const stage=document.querySelector('#stage'),scene=api.create(k=>'assets/'+k)
+  const move=board.hand.find(c=>c.hero===1)||board.hand[0]
+  scene.show(board,{container:stage,party:document.querySelector('#party'),enemy:document.querySelector('#enemy')})
+  scene.select(move)
+  let hits=0,ends=0
+  const start=()=>{
+   if(!stage.classList.contains('ft-actor'))return requestAnimationFrame(start)
+   const cancel=scene.clash({player:move,preview:{player:{spent:false}}},false,{strike(){hits++},end(){
+    ends++
+    statusLine.textContent=statusLine.textContent.replace('正在测试命中和收尾…',hits===1&&ends===1?'一拍命中 1 次，收尾 1 次。全项通过。':'命中或收尾异常')
+   }})
+   if(!cancel)statusLine.textContent='Godot 场景未接管播放'
+  }
+  start()
+ }catch(e){statusLine.textContent='未通过 · '+e.message;throw e}
+}
+check()
+</script></body></html>

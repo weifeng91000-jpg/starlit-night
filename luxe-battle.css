@@ -1,0 +1,378 @@
+/* Starport — the same silver frame runs from the atlas to the rewards. */
+.ft {
+  --gold:#f5dca9; --soft:#ced9e7; --blueprint:#9fb5d6;
+  --thread:#b5c8e160; --ruby:#9d2d49; --ink:#0a1223;
+  --nick:polygon(0 9px,9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);
+}
+.ft .ft-back::after {
+  background:linear-gradient(180deg,#040c1cee,transparent 36%,#07173035 61%,#030916e8),
+             linear-gradient(100deg,#0a152969,transparent 48%,#070f2380)
+}
+.ft .ft-head .ft-circle,.ft .ft-view .ft-circle {
+  color:#eee5d4; background:#0b162578;
+  border-color:#cad7eb57; box-shadow:inset 0 0 0 3px #1828464d
+}
+.ft .ft-view .ft-action,.ft .ft-modal .ft-action {
+  border-radius:0; clip-path:var(--nick);
+  background:linear-gradient(125deg,#283953ef,#142238); border-color:var(--thread);
+  box-shadow:inset 0 0 0 3px #162339,inset 0 0 0 4px #a1b2cf31;
+  color:#fff2d5;
+}
+.ft :is(.ft-view,.ft-modal) .ft-action.ft-gold {
+  background:linear-gradient(112deg,#d7b888,#faf1d6 35%,#fff5db 54%,#e7c992);
+  border-color:#fff2d6;color:#241d2b;
+  padding-inline:max(28px,1.85em);
+  box-shadow:inset 0 0 0 3px #f2dbaf,inset 0 0 0 4px #70533e7d;
+  text-shadow:0 1px #fff8;
+}
+.ft :is(.ft-view,.ft-modal) .ft-action.ft-gold::before,
+.ft :is(.ft-view,.ft-modal) .ft-action.ft-gold::after {
+  background:var(--ruby);width:.34em;height:.34em;
+  box-shadow:0 0 0 2px #efdfb8,0 0 0 3px #ad865a;
+}
+@media(min-width:571px) and (max-height:510px){
+  .ft .hc-actions .ft-action.ft-gold{padding-inline:22px}
+  .ft .hc-actions .ft-action.ft-gold::before{left:7px;width:.28em;height:.28em}
+  .ft .hc-actions .ft-action.ft-gold::after{right:7px;width:.28em;height:.28em}
+}
+.ft .ft-fight .ft-action.ft-gold:disabled {
+  background:linear-gradient(124deg,#38465c,#223147);
+  color:#cad1e0;border-color:#b7cbdf66;text-shadow:none;
+  box-shadow:inset 0 0 0 3px #1d2a40,inset 0 0 0 4px #c0dbff30
+}
+.ft .ft-fight .ft-action.ft-gold:disabled::before,
+.ft .ft-fight .ft-action.ft-gold:disabled::after {background:#b9cee3;box-shadow:none}
+.ft dialog.ft-modal {
+  border:1px solid var(--thread);border-radius:2px;
+  background:radial-gradient(ellipse at 20% 0%,#243751,#101c33 54%,#091327);
+  box-shadow:0 14px 80px #02060db3,inset 0 0 0 4px #101b2e,inset 0 0 0 5px #e8dbc236;
+}
+.ft .ft-modal::backdrop {background:#030c1dbf;backdrop-filter:blur(8px)}
+
+/* Island chart and encounter folio */
+.ft .ft-map .ft-target {
+  border:0;border-left:1px solid var(--thread);
+  border-radius:0;box-shadow:none;
+  background:radial-gradient(ellipse at 53% 4%,color-mix(in srgb,var(--chapter) 23%,transparent),transparent 46%),
+    linear-gradient(164deg,#07122365,#091427eb 48%,#0a1426f5);
+}
+.ft .ft-map .ft-target::before {
+  inset:0 0 auto;height:1px;border:0;
+  background:linear-gradient(90deg,transparent,#ebdfc7,transparent)
+}
+.ft .ft-map .ft-target::after {top:-4px;left:calc(50% - 4px);width:7px;height:7px;background:var(--gold)}
+.ft .ft-map .ft-orbit .ft-form {
+  padding:1.5% 4%;
+  filter:drop-shadow(0 12px 9px #060915aa) drop-shadow(0 0 12px color-mix(in srgb,var(--chapter) 35%,transparent))
+}
+.ft .ft-map .ft-orbit .ft-halo {color:#f3e3bf;opacity:.55}
+.ft .ft-map .ft-target-copy .ft-label {color:#e9cda1;font-weight:550;letter-spacing:.07em}
+.ft .ft-map .ft-target h2 {color:#fff5e2;text-shadow:0 2px 16px #b9d6ff2e}
+.ft .ft-map .ft-target-copy p {color:#d1d9e7}
+.ft .ft-map .ft-traits {color:#bed0e8}
+.ft .ft-map .ft-loadout button,.ft .ft-map .ft-target .ft-pick {
+  border-radius:2px;border-color:var(--thread);background:linear-gradient(125deg,#24334c99,#19273c87);color:#f5e7c8
+}
+.ft .ft-map .ft-chapters {background:linear-gradient(180deg,#061124c9,transparent)}
+.ft .ft-map .ft-chapter {color:#d7e4f4;border-color:var(--thread)}
+.ft .ft-map .ft-chapter.ft-sealed:not([aria-pressed=true]) {color:#a3b2c6}
+.ft .ft-map .ft-chapter[aria-pressed=true] {
+  color:#ffebc3;border-color:var(--gold);
+  background:linear-gradient(180deg,#f1d6983d,transparent)
+}
+.ft .ft-map .ft-node:not([aria-pressed=true]) .ft-waypoint {
+  background:radial-gradient(circle at 46% 30%,#263859,#09172a);
+  color:#c8d8eb;box-shadow:0 4px 14px #040a14c4,inset 0 0 12px #6d9fc465
+}
+.ft .ft-map .ft-node.ft-won:not([aria-pressed=true]) .ft-waypoint {color:#f9d79e}
+.ft .ft-map .ft-node[aria-pressed=true] .ft-waypoint {
+  background:linear-gradient(145deg,#dc6076,#831d3a 65%,#361d33);color:#ffefc9;
+  box-shadow:0 0 0 3px #2c1429,0 0 16px #f9d79e94,0 0 42px #ec4563
+}
+.ft .ft-map .ft-node[aria-pressed=true] .ft-waypoint::after {border:1px dashed #ffeece;opacity:.85}
+.ft .ft-map .ft-node .ft-callout {border-radius:0;background:linear-gradient(110deg,#08152df2,#132441dc);border-color:#c4daec72}
+.ft .ft-map .ft-node[aria-pressed=true] .ft-callout {border-color:#fbdeaa;background:linear-gradient(110deg,#39172a,#122039f2)}
+
+/* Vitals. The striped segment represents only damage projected by selection. */
+.ft .ft-fight .ft-score .ft-player {--hp:#83e3d5}
+.ft .ft-fight .ft-score .ft-enemy {--hp:#ff8893}
+.ft .ft-fight .ft-life {
+  border-radius:0;border:1px solid #b6c6e169;background:#050d1d;
+  clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,6px 100%)
+}
+.ft .ft-fight .ft-life>:is(i,b) {background:linear-gradient(180deg,#fff6,transparent 38%,#10204042),var(--hp)}
+.ft .ft-fight .ft-life>i:has(+b) {
+  background:repeating-linear-gradient(125deg,#e1efff4a 0 2px,transparent 2px 5px),
+    color-mix(in srgb,var(--hp) 45%,#101b2a)
+}
+.ft .ft-fight .ft-turn {
+  background:linear-gradient(90deg,transparent,#0b1427da 18% 82%,transparent);
+  border-image:linear-gradient(90deg,transparent,#e9ddbf88,transparent) 1;
+  border-block:1px solid transparent
+}
+.ft .ft-fight .ft-turn::before,.ft .ft-fight .ft-turn::after {background:#e7c287;outline-color:#b89f79a6}
+.ft .ft-fight .ft-turn small {color:#c2d6eb}
+.ft .ft-fight .ft-beast .ft-relic::before {filter:none;background:radial-gradient(ellipse closest-side,#79a2dd55,transparent)}
+.ft .ft-fight .ft-beast .ft-relic::after {
+  content:"";pointer-events:none;position:absolute;z-index:-1;
+  inset:76% 10% 1%;border:1px solid #c8e9ff7a;border-radius:50%;
+  background:radial-gradient(ellipse,#92ceff3f 5%,transparent 60%,#a0ddff61 61%,transparent 62%);
+  box-shadow:0 0 20px #8bc4ff4d,inset 0 0 10px #d7ebff63
+}
+.ft .ft-fight .ft-intent>small,.ft .ft-fight .ft-allies>span:last-child {
+  background:linear-gradient(90deg,transparent,#0b172eff 24% 76%,transparent);
+  color:#e1eeff
+}
+.ft .ft-fight .ft-intent>small {color:#ffe4d3}
+.ft .ft-fight .ft-ally {
+  border:1px solid #ead7b0;border-radius:0;
+  box-shadow:0 0 0 3px #0a1425,0 6px 20px #020816ad;
+}
+.ft .ft-fight .ft-ally b {
+  background:linear-gradient(transparent,#061125fa 72%);padding-top:21%;
+  text-shadow:0 1px 2px #020710
+}
+.ft .ft-fight .ft-ally::after {
+  content:"";position:absolute;inset:3px;border:1px solid #ffe8be66;
+  background:linear-gradient(130deg,#daf5ff38,transparent 30%);pointer-events:none
+}
+@media(min-width:801px) and (min-height:606px) {
+  .ft .ft-fight .ft-ally {width:50%;transform:rotate(-4deg);left:0}
+  .ft .ft-fight .ft-ally+.ft-ally {left:auto;right:0;transform:rotate(4deg)}
+  .ft .ft-fight .ft-allies:hover .ft-ally:first-child {transform:rotate(-6deg) translate(-3%,-3%)}
+  .ft .ft-fight .ft-allies:hover .ft-ally:nth-child(2) {transform:rotate(6deg) translate(3%,-3%)}
+}
+
+/* Skills use the individual hand-painted weapons at playing size, over
+   seven families of engraved linework. Keep only allies in portrait frames. */
+.ft .ft-fight .ft-card {
+  border:1px solid color-mix(in srgb,var(--el) 52%,#babec7);border-radius:3px;
+  background:linear-gradient(135deg,#fff6df,#374051 22%,var(--el) 57%,#374051 75%,#e4dbbc);
+  box-shadow:0 0 0 2px #040d1ee0,0 7px 14px #01050fbf
+}
+.ft .ft-fight .ft-card .ft-print {
+  background:radial-gradient(ellipse at 50% 36%,color-mix(in srgb,var(--el) 51%,#162440),transparent 54%),
+    linear-gradient(151deg,#25364c,#0d1529 68%)
+}
+.ft .ft-fight .ft-card .ft-print::before {
+  background:linear-gradient(#060f22b0,transparent 25%,transparent 49%,#071123ee 75%,#0c1423)
+}
+.ft .ft-fight .ft-hand .ft-card .ft-print::after {
+  background:linear-gradient(var(--gleam,135deg),#fff3,transparent 17% 77%,#ffffff16);
+  border:1px solid color-mix(in srgb,var(--el) 37%,transparent);border-radius:1px
+}
+.ft .ft-fight .ft-print .ft-skyseal {
+  position:absolute;top:2%;left:1%;width:98%;height:68%;opacity:.76;
+  color:var(--el);transform-origin:center;transition:transform .36s ease;
+  filter:drop-shadow(0 0 3px var(--el))
+}
+.ft .ft-fight .ft-hand .ft-card .ft-print[data-pose]+.ft-crystal,
+.ft .ft-fight .ft-card .ft-crystal {background:#0711248a;border-radius:0}
+.ft .ft-fight .ft-hand .ft-card:has(.ft-print[data-pose]) .ft-sigil {
+  width:73%;height:43%;inset:14% auto auto 13.5%;
+  max-width:none;aspect-ratio:auto;
+  background:none;border:0;box-shadow:none;border-radius:0;
+  filter:drop-shadow(0 3px 3px #071125);transition:transform .24s ease;pointer-events:none
+}
+.ft .ft-fight .ft-hand .ft-card .ft-sigil .ft-engraving {inset:0}
+.ft .ft-fight .ft-hand .ft-card:is(:hover,[aria-pressed=true]) .ft-sigil {transform:scale(1.11) rotate(4deg)}
+.ft .ft-fight .ft-hand .ft-card:is(:hover,[aria-pressed=true]) .ft-skyseal {transform:rotate(-14deg);opacity:1}
+.ft .ft-fight .ft-card:is(.ft-ace,.ft-bond,.ft-pair) {
+  border-color:#fff3c4;box-shadow:0 0 0 2px #ac7b42,0 3px 18px #ffc47155;
+  background:linear-gradient(132deg,#ffefb9,#a36f49,var(--el),#b77f49,#ffe7a1)
+}
+.ft .ft-fight .ft-hand .ft-card:is(.ft-suggest,[aria-pressed=true]) {
+  border-color:#fff8d3;box-shadow:0 0 0 2px #fff2c0,0 0 21px #ffd69bb5,0 3px 24px #1d315a99
+}
+.ft .ft-fight .ft-card.ft-enemycard {
+  transform:none;border-color:#ffc2ac;
+  box-shadow:0 0 0 2px #120f21,0 6px 26px #39112185,0 0 18px #ff718535
+}
+.ft .ft-fight .ft-card.ft-enemycard .ft-print:not(:has(.ft-face)) {
+  background:radial-gradient(ellipse at 50% 32%,#94465d,transparent 58%),#200e20
+}
+.ft .ft-fight .ft-card.ft-enemycard .ft-print .ft-foe {inset:12% 4% auto;width:92%;height:56%}
+.ft .ft-fight .ft-card .ft-inscription>span {color:color-mix(in srgb,var(--el) 77%,#fff)}
+.ft .ft-fight .ft-card .ft-ultimate {background:var(--ruby);color:#fff1cc}
+.ft .ft-fight .ft-card .ft-favor {
+  color:#fff6dc;background:linear-gradient(120deg,#7c5418,#54370e);
+  border-radius:1px;border-color:#ffe39fd9;font-weight:600;
+  box-shadow:0 2px 9px #070d1cb8;
+  clip-path:polygon(0 0,100% 0,calc(100% - 4px) 50%,100% 100%,0 100%,4px 50%)
+}
+.ft .ft-fight .ft-card .ft-favor.ft-good {background:linear-gradient(120deg,#0f6368,#0b484d);color:#e6fff4;border-color:#acffe3}
+@media(min-width:801px) and (min-height:606px) {
+  .ft .ft-fight .ft-hand .ft-card:has([data-pose]) .ft-cue {
+    inset:56% auto auto 50%;transform:translateX(-50%);padding:0 1.1em;
+    border-radius:0;box-shadow:none;line-height:1.32;
+    background:linear-gradient(90deg,transparent,#091427 17% 83%,transparent);
+    border-image:linear-gradient(90deg,transparent,var(--el),transparent) 1;
+    border-bottom:1px solid transparent
+  }
+}
+@media(max-width:800px),(max-height:605px) {
+  .ft .ft-fight .ft-hand .ft-card:has([data-pose]) .ft-cue {
+    inset:5px 5px auto auto;border-radius:1px;color:var(--el);font-size:11px;
+    background:#0a122299;box-shadow:none;padding:0
+  }
+  .ft .ft-fight .ft-hand .ft-card:has(.ft-print[data-pose]) .ft-sigil {top:18%;height:39%}
+}
+@media(max-width:670px) and (min-height:501px),(max-width:570px) {
+  .ft .ft-fight .ft-hand .ft-card:has(.ft-print[data-pose]) .ft-sigil {top:12%;height:43%}
+  .ft .ft-fight .ft-hand .ft-card:has([data-pose]) .ft-ident {display:none}
+  .ft .ft-fight .ft-hand .ft-card .ft-print .ft-engraving {top:10%;height:45%}
+}
+@media(max-width:365px),(max-height:455px) {
+  .ft .ft-fight .ft-hand .ft-card:has(.ft-print[data-pose]) .ft-sigil {top:15%;height:35%}
+  .ft .ft-fight .ft-hand .ft-card:has([data-pose]) .ft-cue {font-size:10px}
+}
+
+/* The lower arc contains only gameplay choices and the active forecast. */
+.ft .ft-fight .ft-floor::before {
+  border-color:#c4d6eaa3;
+  background:radial-gradient(ellipse at 50% 4%,#293e5be3,#0b152af0 56%,#070f21fa 87%);
+  box-shadow:0 -4px 0 #0711229c,0 -5px 0 #afd5ff45,0 -30px 70px #09193455;
+}
+.ft .ft-fight .ft-foretell {
+  background:linear-gradient(90deg,transparent,#060f21eb 16% 84%,transparent);
+  border-image:linear-gradient(90deg,transparent,#bed8ef7e,transparent) 1;
+  border-block:1px solid transparent
+}
+.ft .ft-fight .ft-forecast .ft-exchange strong {color:#85ead4;text-shadow:0 1px 5px #091320}
+.ft .ft-fight .ft-forecast .ft-exchange strong+strong {color:#ff96a0}
+.ft .ft-fight .ft-forecast>small {color:#d5deed}
+.ft .ft-fight .ft-forecast .ft-see {
+  display:inline-block;padding:1px 7px;margin:0 3px 0 4px;border-radius:10px;
+  font-style:normal;font-size:.86em;line-height:1.3;color:#9cf7e8;
+  background:#0c283aa8;border:1px solid #85ead46e;vertical-align:baseline
+}
+.ft .ft-fight .ft-foretell:hover .ft-see {background:#134257;border-color:#b6fff0;color:#e7fff9}
+.ft-preboost .ft-fight .ft-hand .ft-card {
+  border-color:#ffe39d;box-shadow:0 0 0 1px #ffd68599,0 0 15px #ff9e5859
+}
+.ft .ft-fight .ft-tool {color:#e3ebfa}
+.ft .ft-fight .ft-tool :is(svg,.i) {color:#f3d9aa}
+.ft .ft-fight .ft-tool:disabled {color:#a6adc0}
+
+/* Battle receipt */
+.ft .ft-view.ft-verdict {
+  background:radial-gradient(ellipse at 50% 24%,#39243ac7,#080e1edb 64%,#040815ef)
+}
+.ft .ft-view.ft-verdict.ft-victory {
+  background:radial-gradient(ellipse at 50% 17%,#574238a3,#111d33dd 46%,#050c1aea 83%);
+}
+.ft .ft-verdict .ft-result .ft-finale {color:#f0dae0;font-weight:600}
+.ft .ft-verdict.ft-victory .ft-result .ft-finale {color:#ffe7b9;text-shadow:0 0 26px #e7ad6d87,0 3px 8px #020813}
+.ft .ft-verdict .ft-result .ft-finale::before,.ft .ft-verdict .ft-result .ft-finale::after {
+  content:"";display:inline-block;vertical-align:middle;
+  width:min(12vw,130px);height:.24em;margin:0 .32em .14em;
+  background:linear-gradient(90deg,transparent,currentColor);
+  clip-path:polygon(0 44%,84% 44%,91% 0,100% 50%,91% 100%,84% 56%,0 56%)
+}
+.ft .ft-verdict .ft-result .ft-finale::after {transform:scaleX(-1)}
+.ft .ft-verdict .ft-result>small {color:#e1ded6}
+.ft .ft-verdict .ft-tally {
+  padding:.4em 0;
+  background:linear-gradient(90deg,transparent,#0b192fca 23% 77%,transparent);
+  border-image:linear-gradient(90deg,transparent,#d1e4f26b,transparent) 1;
+  border-block:1px solid transparent
+}
+.ft .ft-verdict .ft-tally span:first-child b {color:#99eadf}
+.ft .ft-verdict .ft-tally span:last-child b {color:#ffa9ae}
+.ft .ft-verdict .ft-review {color:#c6daf2}
+@media(max-width:570px) {
+  .ft .ft-verdict .ft-result .ft-finale::before,.ft .ft-verdict .ft-result .ft-finale::after {width:6vw;margin-inline:.1em}
+}
+@media(prefers-reduced-motion:reduce) {
+  .ft .ft-fight .ft-hand .ft-card .ft-skyseal,.ft .ft-fight .ft-hand .ft-card .ft-sigil {transition:none}
+}
+
+/* Tactical state colours outrank the decorative foil, including dark
+   secondary actions when a recommended move is highlighted. */
+.ft .ft-fight .ft-control .ft-action.ft-lose {
+  color:#fff1df;border-color:#ffc7ad;text-shadow:0 1px 2px #491529;
+  background:linear-gradient(125deg,#87283f,#a3394f,#721f38);
+  box-shadow:inset 0 0 0 3px #742139,inset 0 0 0 4px #fdc0a365
+}
+.ft .ft-fight .ft-control .ft-action.ft-lose::before,
+.ft .ft-fight .ft-control .ft-action.ft-lose::after {background:#f2dbaf;box-shadow:none}
+.ft .ft-fight .ft-control:has(.ft-nudge) .ft-gold:not(.ft-lose) {
+  background:#243452;color:#f3e2c7;box-shadow:inset 0 0 0 3px #0b1a2f;text-shadow:none
+}
+.ft .ft-fight .ft-control .ft-tool.ft-nudge {
+  color:#321e2a;border-radius:2px;
+  background:linear-gradient(120deg,#dec294,#fff3d6,#ead1a8)
+}
+.ft .ft-fight .ft-card.ft-charged[aria-pressed=true],.ft .ft-fight .ft-intent .ft-foe-boost {
+  border-color:#ffe189;box-shadow:0 0 0 2px #ff9f69,0 0 23px #ff8a5cc4
+}
+.ft :is(.ft-view,.ft-modal) .ft-action:focus-visible {outline:2px dashed currentColor;outline-offset:-6px}
+.ft .ft-fight .ft-answer {background:linear-gradient(90deg,transparent,#08152ce6 17% 83%,transparent)}
+.ft .ft-modal .hc-body .hc-row,.ft .ft-modal .hc-power,.ft .ft-modal .hc-power button {
+  border-radius:1px
+}
+.ft .ft-modal .hc-body .hc-row[aria-pressed=true],.ft .ft-modal .hc-power button[aria-pressed=true] {
+  background:linear-gradient(110deg,#61243e,#30213c);border-color:#dabc88
+}
+.ft .ft-modal .hc-head {color:#c9d7ea}
+.ft .ft-modal .db-panel table {
+  border-radius:1px;border-color:var(--thread);background:#071226b8
+}
+.ft .ft-verdict .db-entry {
+  border-color:#e4c793ad;background:linear-gradient(105deg,#1b324e,#16263e);border-radius:1px
+}
+.ft .ft-modal .ft-inner :is(.ft-unit,.ft-deck,.ft-slot) {border-radius:2px}
+.ft .ft-modal .ft-inner :is(.ft-unit,.ft-deck,.ft-slot)[aria-pressed=true] {
+  background-color:#49253e9c;border-color:#fff1cd;
+  box-shadow:0 0 0 1px #f0d7a3,0 0 16px #e4b88832
+}
+/* Preserve the owner even when the long portrait label is hidden. */
+@media(max-width:800px),(max-height:605px) {
+  .ft .ft-fight .ft-hand .ft-card:has([data-pose]) .ft-cue {
+    display:grid; justify-items:end; gap:2px; line-height:1.16;
+    padding:1px 2px; text-shadow:0 1px 2px #061021;
+    background:linear-gradient(90deg,transparent,#081123cc)
+  }
+  .ft .ft-fight .ft-hand .ft-card .ft-cue::before {
+    content:attr(data-actor);font-weight:500;color:#fff3d8
+  }
+  .ft .ft-fight .ft-hand .ft-card:has([data-pose]) .ft-ident {display:none}
+  .ft .ft-fight .ft-hand .ft-card .ft-ultimate {
+    left:3px;right:auto;top:23px;width:17px;height:17px;font-size:11px
+  }
+}
+@media(max-width:570px) {
+  .ft .ft-stars .ft-control:has(.ft-boost) .ft-action.ft-gold {padding-inline:8px}
+  .ft .ft-stars .ft-control:has(.ft-boost) .ft-action.ft-gold::before,
+  .ft .ft-stars .ft-control:has(.ft-boost) .ft-action.ft-gold::after {display:none}
+  .ft .ft-stars .ft-control .ft-boost {padding-inline:8px;min-width:44px}
+}
+@media(min-width:571px) and (max-height:455px) {
+  .ft .ft-fight .ft-allies>span:last-child,
+  .ft .ft-fight .ft-intent>small {
+    display:block;font-size:10.5px;line-height:1.15;padding:1px 2px;
+    max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+  }
+  .ft .ft-fight .ft-allies .ft-fan {height:77%}
+  .ft .ft-fight .ft-intent .ft-enemycard {height:80%;aspect-ratio:.82}
+  .ft .ft-fight .ft-hand .ft-card .ft-ultimate {top:20px;width:15px;height:15px;font-size:10px}
+}
+
+/* Let the enemy illustration use the space left over after the controls.
+   An intrinsic SVG ratio must never expand both columns past the viewport. */
+@media(min-width:671px),(min-width:571px) and (max-height:500px){
+  .ft .ft-map .ft-journey {grid-template-rows:minmax(0,1fr)}
+  .ft .ft-map .ft-target {min-height:0}
+  .ft .ft-map .ft-orbit>.ft-relic {position:absolute;inset:0}
+}
+@media(min-width:671px) and (max-height:800px){
+  .ft .ft-map .ft-target {--gap:9px;padding-bottom:13px}
+  .ft .ft-map .ft-region {padding-block:2dvh .5dvh}
+  .ft .ft-map .ft-target-copy p {margin-top:5px;line-height:1.4}
+}
+@media(max-height:800px){
+  .ft .ft-verdict .ft-result {padding-block:6px}
+  .ft .ft-verdict .ft-laurel {height:clamp(60px,12dvh,96px);margin-bottom:.65em}
+  .ft .ft-verdict .ft-choices {margin-top:1.5dvh}
+  .ft .ft-verdict .ft-result .ft-finale {font-size:clamp(33px,min(5vw,6.6dvh),56px)}
+}
